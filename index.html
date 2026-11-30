@@ -594,6 +594,8 @@ button.effc{display:block;width:100%;text-align:left;font-family:inherit;color:i
 .card2.dfc{position:relative}.dfc .eyeb{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;border:1px solid #2D3D5A;background:#17253F;color:#B9C4D8;display:flex;align-items:center;justify-content:center;padding:0}
 .dfc .eyeb svg{width:18px;height:18px}.dfc.full .eyeb{background:#9EC5E0;color:#0C1019;border-color:#9EC5E0}
 .dfc.full .hb{grid-template-columns:minmax(0,55%) 1fr 40px}.dfc.full .hb .k{white-space:normal;line-height:1.3}
+.st.ok{color:#8FD0A8;font-weight:600}.st.bad{color:#F09595;font-weight:600}
+#saveBtn.svd{background:#1F3A2C;border-color:#2F6B4A;color:#8FD0A8}
 </style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="pencil" x="-5%" y="-20%" width="110%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="3" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.6 1.25" result="g"/><feComposite in="SourceGraphic" in2="g" operator="in" result="t"/><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="1" seed="7" result="w"/><feDisplacementMap in="t" in2="w" scale="1.6"/></filter></defs></svg>
 <div id="vCases"><div class="hd"><button class="gear bell" id="bell" onclick="openChanges()" aria-label="Schedule changes" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 16v-5a6 6 0 0 0-12 0v5l-1.5 2h15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg><span class="bdg" id="bellN"></span></button><div class="who" id="who"></div>
 <div class="mhd"><div class="day" id="monLbl">Loading…</div>
@@ -691,12 +693,13 @@ button.effc{display:block;width:100%;text-align:left;font-family:inherit;color:i
    <div class="hint">Tap any that happened. Leave blank if none.</div>
    <div class="cxs" id="cxs"></div>
    <textarea id="cxOther" rows="2" oninput="cxOtherDirty()" onblur="cxOtherSave()" placeholder="Anything else? Type or dictate it here."></textarea>
+   <div class="st" id="cxSt"></div>
   </div>
   <div class="notes" id="notesCard">
    <label for="notes">Notes</label>
    <div class="hint">Tap in the box, then tap the microphone on your keyboard to dictate. Saves to the Notes column of your case log.</div>
    <textarea id="notes" rows="3" oninput="dirty();growNotes()" placeholder="Dictate or type notes…"></textarea>
-   <div class="acts"><button class="b2" onclick="stamp()">+ Time stamp</button><button class="b1" id="saveBtn" onclick="save(false)" style="display:none">Save</button></div>
+   <div class="acts"><button class="b2" onclick="stamp()">+ Time stamp</button><button class="b1" id="saveBtn" onclick="save(false)">Save</button></div>
    <div class="st" id="st"></div>
    <div class="conf" id="conf"><b>These notes were changed at a computer since you opened this case.</b> Here is what's in the case log now:<pre id="confTxt"></pre>
     <div class="acts"><button class="b2" onclick="useSheet()">Use case log version</button><button class="b1" onclick="save(true)">Save mine</button></div></div>
@@ -844,7 +847,7 @@ function boot() {
 }
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(function (r) { r.update(); }).catch(function () {});
 // Picks up a new version on its own: checks when the app opens or comes back to the front, and reloads unless a case is open.
-var BUILD = '1795723582329';
+var BUILD = '1796050916037';
 function checkUpdate() {
   fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (v) {
     v = (v || '').trim(); if (!v || v === BUILD) return;
@@ -2298,7 +2301,7 @@ function openCase(i) {
     });
   }
   else on.appendChild(el('div', 'hint', 'Files itself here after Claude writes it.'));
-  $('notes').value = base; $('st').textContent = ''; $('conf').style.display = 'none'; $('saveBtn').disabled = false;
+  $('notes').value = base; svState(base ? 'saved' : 'idle'); $('cxSt').textContent = ''; $('conf').style.display = 'none'; $('saveBtn').disabled = false;
   $('sheet').classList.add('on'); document.body.classList.add('incase'); $('sheet').querySelector('.body').scrollTop = 0; setTimeout(growNotes, 0);
 }
 function renderMoney(m) {
@@ -2453,14 +2456,15 @@ function cxParts(v) {   // "Dural tear, Other: free text" -> flags and the free 
   var flags = all.filter(function (x) { if (/^Other:/.test(x)) { o = x.replace(/^Other:\s*/, ''); return false; } return true; });
   return { flags: flags, other: o };
 }
-function cxOtherDirty() { clearTimeout(cxTimer); cxTimer = setTimeout(cxOtherSave, 1500); }
+function cxOtherDirty() { clearTimeout(cxTimer); $('cxSt').className = 'st'; $('cxSt').textContent = 'Not saved yet. Saves on its own in a second.'; cxTimer = setTimeout(cxOtherSave, 1500); }
 function cxOtherSave() {
   clearTimeout(cxTimer); var c = cur; if (!c) return;
   var t = $('cxOther').value.trim(), P = cxParts(c.cx);
-  if (t === P.other) return;
+  if (t === P.other) { if ($('cxSt').textContent.indexOf('Not saved yet') === 0) { $('cxSt').className = 'st ok'; $('cxSt').textContent = '✓ Saved'; } return; }
   c.cx = P.flags.concat(t ? ['Other: ' + t] : []).join(', ');
-  google.script.run.withSuccessHandler(function (v) { c.cx = v; toast('Saved'); render(); })
-    .withFailureHandler(function (e) { toast('Not saved: ' + e.message); }).wdComplications(c.id, P.flags, t);
+  $('cxSt').className = 'st'; $('cxSt').textContent = 'Saving…';
+  google.script.run.withSuccessHandler(function (v) { c.cx = v; $('cxSt').className = 'st ok'; $('cxSt').textContent = '✓ Saved to the case log'; toast('Saved'); render(); })
+    .withFailureHandler(function (e) { $('cxSt').className = 'st bad'; $('cxSt').textContent = 'Not saved: ' + e.message; toast('Not saved: ' + e.message); }).wdComplications(c.id, P.flags, t);
 }
 function renderCx() {
   var box = $('cxs'); box.innerHTML = '';
@@ -2554,7 +2558,16 @@ function openRowsStatus() {
   for (var i = 0; i < rows.length; i++) if (rows[i].firstChild.textContent === 'Status') rows[i].lastChild.textContent = cur.status;
 }
 var autoT = null;
-function dirty() { isDirty = true; $('st').textContent = 'Saving…'; clearTimeout(autoT); autoT = setTimeout(autoSave, 1500); }
+function svState(k, t) {   // one clear status for notes: the button and the line under it agree
+  var b = $('saveBtn'), s = $('st');
+  b.className = 'b1' + (k === 'saved' ? ' svd' : ''); s.className = 'st' + (k === 'saved' ? ' ok' : k === 'err' ? ' bad' : '');
+  if (k === 'dirty') { b.textContent = 'Save'; s.textContent = 'Not saved yet. Saves on its own in a second, or tap Save.'; }
+  else if (k === 'saving') { b.textContent = 'Saving…'; s.textContent = 'Saving…'; }
+  else if (k === 'saved') { b.textContent = 'Saved ✓'; s.textContent = t ? '✓ Saved to the case log at ' + t : '✓ Saved to the case log'; }
+  else if (k === 'err') { b.textContent = 'Save'; s.textContent = t; }
+  else { b.textContent = 'Save'; s.textContent = ''; }
+}
+function dirty() { isDirty = true; svState('dirty'); clearTimeout(autoT); autoT = setTimeout(autoSave, 1500); }
 function autoSave() { if (!cur || !isDirty) return; if (saving) { autoT = setTimeout(autoSave, 1000); return; } save(false, null, true); }   // notes save themselves a moment after you stop typing
 function stamp() {
   var t = $('notes'), now = new Date();
@@ -2564,13 +2577,13 @@ function stamp() {
 }
 function save(force, after, quiet) {
   if (!cur || saving) return; clearTimeout(autoT);
-  var text = $('notes').value, c = cur; saving = true; $('saveBtn').disabled = true; $('st').textContent = 'Saving…';
+  var text = $('notes').value, c = cur; saving = true; $('saveBtn').disabled = true; svState('saving');
   google.script.run.withSuccessHandler(function (r) {
     saving = false; $('saveBtn').disabled = false;
-    if (r.conflict) { $('confTxt').textContent = r.current; $('conf').style.display = 'block'; $('st').textContent = 'Not saved — see below'; return; }
-    c.notes = text; base = text; if (cur === c) { $('conf').style.display = 'none'; if ($('notes').value !== text) { isDirty = true; autoT = setTimeout(autoSave, 1000); } else { isDirty = false; $('st').textContent = 'Saved ' + r.saved; } }
+    if (r.conflict) { $('confTxt').textContent = r.current; $('conf').style.display = 'block'; svState('err', 'Not saved. Someone else changed these notes; see below.'); return; }
+    c.notes = text; base = text; if (cur === c) { $('conf').style.display = 'none'; if ($('notes').value !== text) { isDirty = true; autoT = setTimeout(autoSave, 1000); } else { isDirty = false; svState('saved', r.saved); } }
     if (!quiet) toast('Notes saved'); render(); if (after) after();
-  }).withFailureHandler(function (e) { saving = false; $('saveBtn').disabled = false; $('st').textContent = 'Not saved: ' + e.message; })
+  }).withFailureHandler(function (e) { saving = false; $('saveBtn').disabled = false; svState('err', 'Not saved: ' + e.message + '. Tap Save to try again.'); })
     .wdSave(c.id, text, base, !!force);
 }
 function useSheet() { var t = $('confTxt').textContent; $('notes').value = t; base = t; cur.notes = t; isDirty = false; $('conf').style.display = 'none'; $('st').textContent = 'Showing the case log version'; render(); }
