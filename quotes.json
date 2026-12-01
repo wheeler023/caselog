@@ -152,6 +152,126 @@
   {
    "t": "Excellent purchase on every screw. Check the AP anyway.",
    "c": "or"
+  },
+  {
+   "t": "First fluoro shot of the day. The rad tech is already counting.",
+   "c": "or"
+  },
+  {
+   "t": "The burr hums, the suction slurps, the playlist slaps.",
+   "c": "or"
+  },
+  {
+   "t": "Cage in, screws tight, lordosis restored. Chef’s kiss.",
+   "c": "or"
+  },
+  {
+   "t": "Hemostasis achieved. Thrombin, you were the real MVP.",
+   "c": "or"
+  },
+  {
+   "t": "Anesthesia asked how much longer. The answer is always “two more screws.”",
+   "c": "or"
+  },
+  {
+   "t": "Turnover time: the only race in the hospital nobody trains for.",
+   "c": "or"
+  },
+  {
+   "t": "PACU called: awake, moving all four, asking for crackers.",
+   "c": "or"
+  },
+  {
+   "t": "Bone wax: small block, big confidence.",
+   "c": "or"
+  },
+  {
+   "t": "The Kerrison doesn’t care about your schedule. Neither does the ligamentum.",
+   "c": "or"
+  },
+  {
+   "t": "Pain scale is zero to ten. Today’s answer: “purple.”",
+   "c": "clinic"
+  },
+  {
+   "t": "Dr. Google saw this patient first. Dr. Google ordered no imaging.",
+   "c": "clinic"
+  },
+  {
+   "t": "The doorknob question: asked with one hand on the door, twenty minutes long.",
+   "c": "clinic"
+  },
+  {
+   "t": "Clinic math: fifteen-minute slots, forty-minute stories.",
+   "c": "clinic"
+  },
+  {
+   "t": "Hunting season is open. Seeking one beautiful L4-5 stenosis.",
+   "c": "clinic"
+  },
+  {
+   "t": "The MRI is from 2009. The back is from 1952.",
+   "c": "clinic"
+  },
+  {
+   "t": "“My chiropractor says my spine is out.” Out where? It’s right here.",
+   "c": "clinic"
+  },
+  {
+   "t": "Running forty minutes behind. The waiting room has started a book club.",
+   "c": "clinic"
+  },
+  {
+   "t": "“I don’t want surgery,” said four times. Then: “So when are you free?”",
+   "c": "clinic"
+  },
+  {
+   "t": "Portal message, 2 a.m.: “Quick question,” followed by 900 words.",
+   "c": "clinic"
+  },
+  {
+   "t": "Clinic: where EMR clicks outnumber patients a hundred to one.",
+   "c": "clinic"
+  },
+  {
+   "t": "Weekend plan: neutral spine, zero pages, one long nap.",
+   "c": "off"
+  },
+  {
+   "t": "Fairway or couch, either way keep your lumbar lordosis.",
+   "c": "off"
+  },
+  {
+   "t": "Lift with your legs. Groceries and kids count.",
+   "c": "off"
+  },
+  {
+   "t": "Saturday’s only fusion: coffee and the sports page.",
+   "c": "off"
+  },
+  {
+   "t": "Nothing on the books. Consider it a schedule laminectomy.",
+   "c": "empty"
+  },
+  {
+   "t": "Today’s calendar has excellent range of motion.",
+   "c": "empty"
+  },
+  {
+   "t": "A free day: all decompression, no instrumentation.",
+   "c": "empty"
+  },
+  {
+   "t": "If you can’t explain why the surgery will help, it won’t.",
+   "c": "any"
+  },
+  {
+   "t": "Operate on the patient’s symptoms, not the radiologist’s adjectives.",
+   "c": "any"
+  },
+  {
+   "t": "Tell patients the truth about recovery. They’ll trust you with the rest.",
+   "c": "any"
   }
  ],
  "facts": [
@@ -502,6 +622,143 @@
   {
    "t": "Vehicle crashes are the leading cause of spinal cord injury in the US, with falls close behind.",
    "src": "NSCISC"
+  },
+  {
+   "t": "In a review of 77 meta-analyses comparing ACDF with cervical disc replacement, 64% contained spin, all favoring disc replacement, and 83% were critically low quality.",
+   "src": "Davood et al., Global Spine J 2026",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42970754/"
+  },
+  {
+   "t": "In a database of 286,398 cervical and 175,874 lumbar fusions, 10-year delayed reoperation was 11.2% vs 14.1%, rising sharply with 3 or more levels.",
+   "src": "Rahmani et al., Global Spine J 2026",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42621763/"
+  },
+  {
+   "t": "In 553 ALIF patients, 8% developed symptomatic retroperitoneal fluid collections; multilevel ALIF and blood loss over 725 mL each roughly quadrupled the odds.",
+   "src": "Rusu et al., Global Spine J 2026",
+   "url": "https://doi.org/10.1177/21925682261458876"
+  },
+  {
+   "t": "In 181 adult deformity patients, each severely degenerated cervical disc predicted about 1.4 degrees more cervical malalignment after thoracolumbar correction.",
+   "src": "Coury Whalley et al., J Neurosurg Spine 2026",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42962229/"
+  },
+  {
+   "t": "Quiz: A diminished biceps reflex points to which roots? C5 and C6.",
+   "src": ""
+  },
+  {
+   "t": "Quiz: Numbness in the thumb and index finger points to which root? C6.",
+   "src": ""
+  },
+  {
+   "t": "Quiz: A numb small finger and weak grip point to which root? C8.",
+   "src": ""
+  },
+  {
+   "t": "Quiz: A diminished patellar reflex points to which root? L4.",
+   "src": ""
+  },
+  {
+   "t": "Quiz: The nipple line marks which dermatome? T4.",
+   "src": ""
+  },
+  {
+   "t": "Quiz: The umbilicus marks which dermatome? T10.",
+   "src": ""
+  },
+  {
+   "t": "Quiz: Which ligament holds the dens against the front arch of C1? The transverse ligament.",
+   "src": ""
+  },
+  {
+   "t": "Quiz: Which plexus runs within the psoas during a lateral lumbar approach? The lumbar plexus.",
+   "src": ""
+  },
+  {
+   "t": "Quiz: Which region has bifid spinous processes? The cervical spine, typically C2 to C6.",
+   "src": ""
+  },
+  {
+   "t": "Quiz: The line across the tops of the iliac crests usually marks which level? L4 or L4-5, Tuffier’s line.",
+   "src": ""
+  },
+  {
+   "t": "In the Framingham CT study, acquired lumbar stenosis was present in 22.5% by relative and 7.3% by absolute criteria.",
+   "src": "Kalichman et al., Spine J 2009",
+   "url": "https://www.qxmd.com/r/19398386"
+  },
+  {
+   "t": "Framingham CT data found absolute lumbar stenosis in 19.4% of people aged 60 to 69.",
+   "src": "Kalichman et al., Spine J 2009",
+   "url": "https://www.qxmd.com/r/19398386"
+  },
+  {
+   "t": "In pain-free adults, cervical disc degeneration appeared on MRI in 17% of men’s discs in their twenties and 86% after age 60.",
+   "src": "Matsumoto et al., JBJS Br 1998",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/9460946/"
+  },
+  {
+   "t": "In 497 pain-free adults, cervical MRI showed spinal cord compression in 7.6%, mostly over age 50.",
+   "src": "Matsumoto et al., JBJS Br 1998",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/9460946/"
+  },
+  {
+   "t": "Only 13% of spinal epidural abscess patients had fever, back pain and a deficit at their first ED visit, and 75% had diagnostic delays.",
+   "src": "Davis et al., J Emerg Med 2004",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/15028325/"
+  },
+  {
+   "t": "Joseph Babinski first reported his upgoing toe sign in 1896, at a Paris meeting of the Société de Biologie.",
+   "src": "",
+   "url": "https://en.wikipedia.org/wiki/Joseph_Babinski"
+  },
+  {
+   "t": "John Cobb published his method for measuring scoliosis curves in 1948, working at New York’s Hospital for the Ruptured and Crippled.",
+   "src": "",
+   "url": "https://en.wikipedia.org/wiki/John_Robert_Cobb"
+  },
+  {
+   "t": "Maurice Klippel and André Feil described congenital fusion of the cervical vertebrae, with a short neck and low hairline, in 1912.",
+   "src": ""
+  },
+  {
+   "t": "The straight leg raise carries Charles Lasègue’s name, but Serbian physician Laza Lazarević described the modern test in 1880.",
+   "src": "",
+   "url": "https://en.wikipedia.org/wiki/Straight_leg_raise"
+  },
+  {
+   "t": "Nicolas Andry coined “orthopaedics” in 1741, from Greek for straight child, and drew the crooked tree tied to a stake.",
+   "src": ""
+  },
+  {
+   "t": "Harms and Melcher popularized C1 lateral mass and C2 pedicle screw fixation for atlantoaxial fusion in 2001.",
+   "src": "Harms & Melcher, Spine 2001"
+  },
+  {
+   "t": "Ozgur and colleagues described extreme lateral interbody fusion, a transpsoas route to the lumbar disc, in 2006.",
+   "src": "Ozgur et al., Spine J 2006"
+  },
+  {
+   "t": "Roy Glen Spurling organized the US Army’s neurosurgical service in World War II and was summoned to treat General Patton in 1945.",
+   "src": "",
+   "url": "https://en.wikipedia.org/wiki/Roy_Glenwood_Spurling"
+  },
+  {
+   "t": "NASCIS II, published in 1990, launched the era of high-dose methylprednisolone for acute spinal cord injury.",
+   "src": "Bracken et al., NEJM 1990"
+  },
+  {
+   "t": "“Pedicle” comes from the Latin pediculus, a little foot.",
+   "src": ""
+  },
+  {
+   "t": "Kyphosis, lordosis and scoliosis come from Greek words for hunchbacked, bent backward and crooked.",
+   "src": ""
+  },
+  {
+   "t": "“Odontoid” is Greek for toothlike, and “dens” is simply Latin for tooth.",
+   "src": ""
   }
  ]
 }
