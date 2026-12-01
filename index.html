@@ -70,6 +70,7 @@ textarea:focus{outline:2px solid #9EC5E0;border-color:transparent}
 .tabs button{flex:1;height:58px;border:0;background:none;font-size:12px;font-weight:700;color:#828A9A;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
 .tabs button.on{color:#B9D7EC}.tabs svg{width:22px;height:22px}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips.mos{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.chips.mos::-webkit-scrollbar{display:none}.chips.mos .chip{flex:0 0 auto}
 .chip{height:34px;border-radius:999px;border:1px solid rgba(14,14,14,.35);background:transparent;color:#FFFFFF;padding:0 12px;font-size:14px}
 .chip.on{background:#0C1019;color:#BEC6E4;font-weight:700;border-color:#0C1019}
 .pnav{display:flex;align-items:center;gap:6px;margin:4px 0 10px}
@@ -847,7 +848,7 @@ function boot() {
 }
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(function (r) { r.update(); }).catch(function () {});
 // Picks up a new version on its own: checks when the app opens or comes back to the front, and reloads unless a case is open.
-var BUILD = '1796050916037';
+var BUILD = '1796148299935';
 function checkUpdate() {
   fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (v) {
     v = (v || '').trim(); if (!v || v === BUILD) return;
@@ -2752,7 +2753,7 @@ function caseTable(box, list, cols, empty) {   // a small table of cases; tap a 
   cols.forEach(function (k) { tr.appendChild(el('span', 'n', money(list.reduce(function (s, c) { return s + (k[1](c) || 0); }, 0)))); }); t.appendChild(tr);
   box.appendChild(t);
 }
-var susaData = null, susaSort = 'big', susaYr = '';
+var susaData = null, susaSort = 'big', susaYr = '', susaMon = '';
 function susaKind(k) { return /award/i.test(k) && !/additional/i.test(k) ? 'IDR award' : /additional/i.test(k) ? 'Additional payment' : /refund|recoup/i.test(k) ? 'Refund' : 'First payment'; }
 function susaGap(a, b) {   // ' (4 months later)' between surgery and payment
   var x = new Date(String(a).slice(0, 10) + 'T12:00:00'), y = new Date(String(b).slice(0, 10) + 'T12:00:00'), d = Math.round((y - x) / 864e5);
@@ -2770,11 +2771,11 @@ function renderSusa(b) {   // every SUSA payment: who, what surgery, how much, b
   }
   var pays = susaData.pays.slice(), t = stats ? stats.today : INIT.today;
   if (!pays.length) { b.appendChild(el('div', 'note', 'No SUSA payments yet. Forward the SUSA report email and it is read within 10 minutes.')); return; }
-  var yrs = []; pays.forEach(function (p) { var y = (p.post || p.svc).slice(0, 4); if (y && yrs.indexOf(y) < 0) yrs.push(y); }); yrs.sort().reverse();
-  var ch = el('div', 'chips');
-  [['', 'All']].concat(yrs.map(function (y) { return [y, y]; })).forEach(function (o) { var x = el('button', 'chip' + (susaYr === o[0] ? ' on' : ''), o[1]); x.onclick = function () { susaYr = o[0]; renderFin(); }; ch.appendChild(x); });
+  var mons = []; pays.forEach(function (p) { var m = (p.post || p.svc).slice(0, 7); if (m && mons.indexOf(m) < 0) mons.push(m); }); mons.sort().reverse();
+  var ch = el('div', 'chips mos');   // one tab per month the payments posted, newest first
+  [['', 'All']].concat(mons.map(function (m) { return [m, MON[+m.slice(5, 7) - 1] + ' ' + m.slice(0, 4)]; })).forEach(function (o) { var x = el('button', 'chip' + (susaMon === o[0] ? ' on' : ''), o[1]); x.onclick = function () { susaMon = o[0]; caseTable.open = false; renderFin(); }; ch.appendChild(x); });
   b.appendChild(ch);
-  if (susaYr) pays = pays.filter(function (p) { return (p.post || p.svc).slice(0, 4) === susaYr; });
+  if (susaMon) { pays = pays.filter(function (p) { return (p.post || p.svc).slice(0, 7) === susaMon; }); lbl.textContent = 'SUSA and IDR payments, ' + mLabel(susaMon); }
   var byCase = {}; pays.forEach(function (p) { var k = p.id || ('u:' + p.svc + p.ini); var g = byCase[k] = byCase[k] || { c: p.c, id: p.id, ini: p.ini, list: [], total: 0 }; g.list.push(p); g.total += p.amt; });
   var groups = Object.keys(byCase).map(function (k) { var g = byCase[k]; g.last = g.list.map(function (p) { return p.post; }).sort().pop() || ''; g.big = Math.max.apply(null, g.list.map(function (p) { return p.amt; })); return g; });
   var sum = pays.reduce(function (s, p) { return s + p.amt; }, 0), awards = pays.filter(function (p) { return susaKind(p.kind) === 'IDR award'; });
