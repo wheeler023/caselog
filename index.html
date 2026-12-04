@@ -310,6 +310,7 @@ textarea:focus{outline:2px solid #B9D7EC}
 .rate.locked button,.cxc:disabled{opacity:.35;cursor:not-allowed}
 .tag.vd{background:var(--navy);color:#fff;font-weight:700;letter-spacing:.01em}
 .tag.vd.mdt{background:#1D4ED8;background-image:linear-gradient(#1D4ED8,#1D4ED8)}
+.tag.vd.ap{background:#E6F4F1;color:#0F5E54;border:1.5px solid #2A9D8F;padding:1px 8px}
 .tag.vd.nuv{background:#1E1206;color:#FF9A1F;border:1.5px solid #FF9A1F;padding:1px 8px}   /* orange carried by text and outline: phone browsers that force their own dark mode repaint backgrounds but leave these alone */@media (prefers-reduced-motion:reduce){.sheet,.toast{transition:none}}
 /* ---- Polish layer (Nov 2026): one calm navy surface system, quieter chrome, data in the sans, titles in the serif ---- */
 html,body{background:#0F1726;color:#D7DDEA}
@@ -353,7 +354,7 @@ html,body{background:#0F1726;color:#D7DDEA}
 .pill.p-done{background:transparent;box-shadow:inset 0 0 0 1px #2F5A40;color:#8FD19E}
 .tag{background:#18243B;color:#9AA5BA}
 .tag.vd,.tag.vd.mdt,.tag.vd.nuv{background:transparent;background-image:none;border:1px solid #3A4A66;color:#C9D3E6;font-weight:600;padding:1px 8px}
-.tag.vd.nuv{border-color:#8A5A22;color:#F0B060}.tag.vd.mdt{border-color:#3557A8;color:#9DB8F2}
+.tag.vd.nuv{border-color:#8A5A22;color:#F0B060}.tag.vd.mdt{border-color:#3557A8;color:#9DB8F2}.tag.vd.ap{border-color:#2A7F74;color:#8FD8CC}
 .sh{background:linear-gradient(180deg,#14223D 0%,#111D33 100%);border-bottom:1px solid #22314C}
 .sh button{border:1px solid #2D3D5A;background:#17253F}
 .row{border-bottom-color:#1E2B44}.row .k{color:#7D889D}
@@ -848,7 +849,7 @@ function boot() {
 }
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(function (r) { r.update(); }).catch(function () {});
 // Picks up a new version on its own: checks when the app opens or comes back to the front, and reloads unless a case is open.
-var BUILD = '1796148299935';
+var BUILD = '1796401815936';
 function checkUpdate() {
   fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (v) {
     v = (v || '').trim(); if (!v || v === BUILD) return;
@@ -2196,6 +2197,7 @@ function render() {
     var who = [c.age, c.sex].filter(Boolean).join(' '); if (who) bits.appendChild(el('span', 'ci', who));
     if (c.levels && !/\b[CTL]\d|\bS1\b/i.test(proc)) bits.appendChild(el('span', 'ci lv', c.levels));   // only when the surgery line names no levels (C5-7, L4-S1 and so on)
     if (c.vendor) c.vendor.split(/\s*,\s*/).forEach(function (v) { bits.appendChild(el('span', 'tag vd' + (v === 'Medtronic' ? ' mdt' : v === 'NuVasive' ? ' nuv' : ''), v)); });
+    if (c.appr) bits.appendChild(el('span', 'tag vd ap', 'Dr. ' + c.appr));   // ALIF approach surgeon
     if (c.images) bits.appendChild(svgIco('cam', String(c.images)));
     if (c.notes) bits.appendChild(svgIco('note'));
     if (c.opnoteUrl) bits.appendChild(svgIco('doc'));
@@ -2233,6 +2235,32 @@ function typeRow(box) {   // ALIF and lateral cases: tap to switch; every change
           .withFailureHandler(function (e) { c.caseType = prev; b.textContent = prev + ' ✎'; toast('Not saved: ' + e.message); }).wdCaseType(c.id, a[0]);
       };
     });
+  };
+}
+function apprRow(box) {   // approach surgeon: shown on ALIF cases, or any case that has one
+  if (!cur || cur.eapOnly) return;
+  var c = cur; if (!c.appr && !/ALIF/i.test((c.caseType || '') + ' ' + (c.procedure || ''))) return;
+  if (INIT.role && INIT.role !== 'owner') { if (c.appr) addRow(box, 'Approach', 'Dr. ' + c.appr); return; }
+  var r = el('div', 'row'); r.appendChild(el('div', 'k', 'Approach'));
+  var v = el('div', 'v'), b = el('button', 'lnk', (c.appr ? 'Dr. ' + c.appr : 'Not set') + ' ✎'); v.appendChild(b); r.appendChild(v); box.appendChild(r);
+  b.onclick = function () {
+    var p = el('div', 'rate scrub'); v.appendChild(p); b.style.display = 'none';
+    ['Robison', 'Pineda', 'None', 'Other…', 'Cancel'].forEach(function (n) {
+      var x = el('button', n === c.appr ? 'on' : '', n === 'Robison' || n === 'Pineda' ? 'Dr. ' + n : n); p.appendChild(x);
+      x.onclick = function () {
+        if (n === 'Cancel') { p.remove(); b.style.display = ''; return; }
+        if (n === 'Other…') { p.remove(); otherInput(r, function (t) { pick(t); }); return; }
+        pick(n === 'None' ? '' : n);
+      };
+    });
+    function pick(n) {
+      var o = r.querySelector('.oth'); if (o) o.remove();
+      n = String(n || '').replace(/^dr.?s*/i, '');
+      if (n === (c.appr || '')) { p.remove(); b.style.display = ''; return; }
+      var prev = c.appr; c.appr = n; b.textContent = (n ? 'Dr. ' + n : 'Not set') + ' ✎'; p.remove(); b.style.display = '';
+      google.script.run.withSuccessHandler(function (x) { c.appr = x; toast('Approach: ' + (x ? 'Dr. ' + x : 'none')); render(); })
+        .withFailureHandler(function (e) { c.appr = prev; b.textContent = (prev ? 'Dr. ' + prev : 'Not set') + ' ✎'; toast('Not saved: ' + e.message); }).wdApproach(c.id, n);
+    }
   };
 }
 function vendorRow(box) {   // tap the vendor to change it; every change asks first
@@ -2282,7 +2310,7 @@ function openCase(i) {
   $('cSub').textContent = [[cur.start, cur.duration].filter(Boolean).join(' · '), [cur.age, cur.sex].filter(Boolean).join(' ')].filter(Boolean).join(', ');
   var sb = $('cSum'); sb.innerHTML = '';   // what you look at most, at the top
   var pr = pCase(cur.procedure); addRow(sb, 'Procedure', pr); typeRow(sb); if (!/\b[CTL]\d|\bS1\b/i.test(pr)) addRow(sb, 'Levels', cur.levels); if (cur.side && pr.toLowerCase().indexOf(cur.side.toLowerCase()) < 0) addRow(sb, 'Side', cur.side);   // nothing the procedure line already says
-  vendorRow(sb);
+  vendorRow(sb); apprRow(sb);
   (cur.implants || []).forEach(function (m, i) { addRow(sb, i ? '' : 'Implants', impLabel(m) + (m.s ? ', ' + m.s : '') + (m.l ? ' (' + m.l + ')' : '')); });
 
   var b = $('cInfo'); b.innerHTML = '';
