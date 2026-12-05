@@ -310,7 +310,7 @@ textarea:focus{outline:2px solid #B9D7EC}
 .rate.locked button,.cxc:disabled{opacity:.35;cursor:not-allowed}
 .tag.vd{background:var(--navy);color:#fff;font-weight:700;letter-spacing:.01em}
 .tag.vd.mdt{background:#1D4ED8;background-image:linear-gradient(#1D4ED8,#1D4ED8)}
-.tag.vd.ap{background:#EEEDFE;color:#3C3489;border:1.5px solid #534AB7;padding:1px 8px}.tag.vd.ap.pin{background:#EAF3DE;color:#27500A;border-color:#3B6D11}
+.tag.vd.ap{background:#E5E7EB;color:#374151;border:0;padding:1px 8px}
 .tag.vd.nuv{background:#1E1206;color:#FF9A1F;border:1.5px solid #FF9A1F;padding:1px 8px}   /* orange carried by text and outline: phone browsers that force their own dark mode repaint backgrounds but leave these alone */@media (prefers-reduced-motion:reduce){.sheet,.toast{transition:none}}
 /* ---- Polish layer (Nov 2026): one calm navy surface system, quieter chrome, data in the sans, titles in the serif ---- */
 html,body{background:#0F1726;color:#D7DDEA}
@@ -354,7 +354,7 @@ html,body{background:#0F1726;color:#D7DDEA}
 .pill.p-done{background:transparent;box-shadow:inset 0 0 0 1px #2F5A40;color:#8FD19E}
 .tag{background:#18243B;color:#9AA5BA}
 .tag.vd,.tag.vd.mdt,.tag.vd.nuv{background:transparent;background-image:none;border:1px solid #3A4A66;color:#C9D3E6;font-weight:600;padding:1px 8px}
-.tag.vd.nuv{border-color:#8A5A22;color:#F0B060}.tag.vd.mdt{border-color:#3557A8;color:#9DB8F2}.tag.vd.ap{border-color:#7F77DD;color:#CECBF6}.tag.vd.ap.pin{border-color:#639922;color:#C0DD97}
+.tag.vd.nuv{border-color:#8A5A22;color:#F0B060}.tag.vd.mdt{border-color:#3557A8;color:#9DB8F2}.tag.vd.ap{background:#2A3448;border-color:transparent;color:#D6DDE8}
 .sh{background:linear-gradient(180deg,#14223D 0%,#111D33 100%);border-bottom:1px solid #22314C}
 .sh button{border:1px solid #2D3D5A;background:#17253F}
 .row{border-bottom-color:#1E2B44}.row .k{color:#7D889D}
@@ -849,7 +849,7 @@ function boot() {
 }
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(function (r) { r.update(); }).catch(function () {});
 // Picks up a new version on its own: checks when the app opens or comes back to the front, and reloads unless a case is open.
-var BUILD = '1796407742242';
+var BUILD = '1796436473412';
 function checkUpdate() {
   fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (v) {
     v = (v || '').trim(); if (!v || v === BUILD) return;
