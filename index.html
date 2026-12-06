@@ -849,7 +849,7 @@ function boot() {
 }
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(function (r) { r.update(); }).catch(function () {});
 // Picks up a new version on its own: checks when the app opens or comes back to the front, and reloads unless a case is open.
-var BUILD = '1796581579007';
+var BUILD = '1796588196001';
 function checkUpdate() {
   fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (v) {
     v = (v || '').trim(); if (!v || v === BUILD) return;
@@ -1686,12 +1686,31 @@ function blockEl(k) {
   };
   return w;
 }
-function finEl(k) {   // finish time and, once his feed sends them, the day's anesthesia units
-  var d = dayEap[k] && dayEap[k].day; if (!d) return null;
-  var box = finEl0(d), u = d.units != null && d.units !== '' ? +d.units : null, eu = d.estUnits != null && d.estUnits !== '' ? +d.estUnits : null;
-  if (u == null && eu == null) return box;
+/** Anesthesia units for one case, fitted to Dr. Edwards' estimates (Dec 2026): a per-type constant plus one unit per 15 minutes.
+    Uses the real room time once the case is done, else his expected length, else the booked length. */
+var UNIT_K = [[/ALIF|^360 lumbar fusion$/, 8], [/ACDF|cervical|lateral|LLIF|TLIF|fusion|osteotomy|revision/i, 13], [/./, 8]];
+function caseUnits(c) {
+  var E = c.eap || {}, m = E.am || E.len || 0, done = !!E.am;
+  if (!m) { var t = String(c.duration || ''), h = t.match(/(d+)s*h/), mm = t.match(/(d+)s*m/); m = (h ? +h[1] * 60 : 0) + (mm ? +mm[1] : 0); }
+  if (!m) return null;
+  var ty = String(c.caseType || c.procedure || ''), k = 8;
+  for (var i = 0; i < UNIT_K.length; i++) if (UNIT_K[i][0].test(ty)) { k = UNIT_K[i][1]; break; }
+  if (/ALIF/i.test(c.procedure || '') && !/lateral|LLIF|XLIF/i.test(ty)) k = 8;   // his ALIF 360s run lower than the other fusions
+  return { u: k + Math.ceil(m / 15), done: done };
+}
+function finEl(k) {   // finish time and the day's anesthesia units (his if his feed sends them, else our estimate)
+  var d = dayEap[k] && dayEap[k].day, box = d ? finEl0(d) : null;
+  var u = d && d.units != null && d.units !== '' ? +d.units : null, eu = d && d.estUnits != null && d.estUnits !== '' ? +d.estUnits : null, line = '';
+  if (u != null) line = 'Anesthesia units ' + Math.round(u);
+  else if (eu != null) line = 'Anesthesia units ≈ ' + Math.round(eu) + ' (his estimate)';
+  else {
+    var cs = (dayCache[k] || []).filter(function (c) { return !isOffCase(c); }), tot = 0, n = 0, allDone = cs.length > 0;
+    cs.forEach(function (c) { var x = caseUnits(c); if (x) { tot += x.u; n++; if (!x.done) allDone = false; } else allDone = false; });
+    if (n) line = 'Anesthesia units ≈ ' + tot + (allDone ? ' (from room times)' : ' (estimate)');
+  }
+  if (!line) return box;
   box = box || el('div', 'eapfin');
-  box.appendChild(el('div', 'eappred', u != null ? 'Anesthesia units ' + Math.round(u) : 'Anesthesia units ≈ ' + Math.round(eu) + ' (estimate)'));
+  box.appendChild(el('div', 'eappred', line));
   return box;
 }
 function finEl0(d) {
