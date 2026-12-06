@@ -849,7 +849,7 @@ function boot() {
 }
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(function (r) { r.update(); }).catch(function () {});
 // Picks up a new version on its own: checks when the app opens or comes back to the front, and reloads unless a case is open.
-var BUILD = '1796436473412';
+var BUILD = '1796581579007';
 function checkUpdate() {
   fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (v) {
     v = (v || '').trim(); if (!v || v === BUILD) return;
@@ -1133,7 +1133,7 @@ function refreshAll(d) {   // once per open: the server syncs only if the 10-min
     if (r.first) show(r.first);
   }).wdRefresh(d);
 }
-function isOffCase(c) { return /Cancelled|Postponed|Removed/.test(c.status || '') || !!(c.eap && /cancel|postpon|remov/i.test(c.eap.s || '')); }   // ours or Dr. Edwards'
+function isOffCase(c) { return /Cancelled|Postponed|Removed/.test(c.status || '') || !!c.eapMissing || !!(c.eap && /cancel|postpon|remov/i.test(c.eap.s || '')); }   // ours, Dr. Edwards', or a case his list doesn't have (his list wins)
 var showOff = false;
 function dayCount() { var n = (cases || []).filter(function (c) { return !isOffCase(c); }).length; $('dayCnt').textContent = n ? n + ' case' + (n === 1 ? '' : 's') : ''; }
 function show(r) { dayCache[r.day] = r.cases; dayEap[r.day] = r.eap || null; if (r.team) dayTeam[r.day] = r.team; if (r.day !== day) return; if (rmode) { dayCases = r.cases; return; } cases = r.cases; if (!$('sheet').classList.contains('on')) render(); }
@@ -1686,8 +1686,15 @@ function blockEl(k) {
   };
   return w;
 }
-function finEl(k) {
+function finEl(k) {   // finish time and, once his feed sends them, the day's anesthesia units
   var d = dayEap[k] && dayEap[k].day; if (!d) return null;
+  var box = finEl0(d), u = d.units != null && d.units !== '' ? +d.units : null, eu = d.estUnits != null && d.estUnits !== '' ? +d.estUnits : null;
+  if (u == null && eu == null) return box;
+  box = box || el('div', 'eapfin');
+  box.appendChild(el('div', 'eappred', u != null ? 'Anesthesia units ' + Math.round(u) : 'Anesthesia units ≈ ' + Math.round(eu) + ' (estimate)'));
+  return box;
+}
+function finEl0(d) {
   if (d.finished) {
     var w = el('div', 'eapfin'); w.appendChild(el('div', null, 'Finished ' + hm(d.finished)));
     if (d.predicted) {
@@ -2212,7 +2219,8 @@ function render() {
     card.appendChild(R);
     list.appendChild(card);
   });
-  if (nOff) { var ob = el('button', 'offtg', (showOff ? 'Hide ' : 'Show ') + nOff + ' cancelled'); ob.onclick = function () { showOff = !showOff; render(); }; list.appendChild(ob); }
+  if (nOff) { var nMiss = cases.filter(function (c) { return c.eapMissing && !/Cancelled|Postponed|Removed/.test(c.status || ''); }).length, nCx = nOff - nMiss;
+    var ob = el('button', 'offtg', (showOff ? 'Hide ' : 'Show ') + [nCx ? nCx + ' cancelled' : '', nMiss ? nMiss + ' not on Dr. Edwards’ list' : ''].filter(Boolean).join(', ')); ob.onclick = function () { showOff = !showOff; render(); }; list.appendChild(ob); }
   if (!rmode && !smode) { var fin = finEl(day); if (fin) list.appendChild(fin); var qe = quoteEl(day, true); if (qe) list.appendChild(qe); }
   tryPendingOpen();
 }
