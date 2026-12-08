@@ -849,7 +849,7 @@ function boot() {
 }
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(function (r) { r.update(); }).catch(function () {});
 // Picks up a new version on its own: checks when the app opens or comes back to the front, and reloads unless a case is open.
-var BUILD = '1796588196001';
+var BUILD = '1796740256959';
 function checkUpdate() {
   fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (v) {
     v = (v || '').trim(); if (!v || v === BUILD) return;
@@ -1103,7 +1103,7 @@ function pairPhone(b) {
         inp.select(); var done = function () { cp.textContent = 'Copied'; };
         if (navigator.clipboard) navigator.clipboard.writeText(link).then(done, function () { document.execCommand('copy'); done(); }); else { document.execCommand('copy'); done(); }
       };
-      var op = el('button', null, 'Open here'); op.onclick = function () { window.open(link, '_top'); };
+      var op = el('button', null, 'Open here'); op.onclick = function () { window.open(gu(link), '_top'); };
       row.appendChild(inp); row.appendChild(cp); row.appendChild(op); g.appendChild(row);
     })
     .withFailureHandler(function (e) { b.disabled = false; b.textContent = 'Set up phone app'; toast('Could not set up: ' + e.message); }).wdPair();
@@ -1382,13 +1382,18 @@ function fetchThumbs(ids) {   // 12 per call, 4 calls at once
     google.script.run.withSuccessHandler(function (r) {
       batch.forEach(function (f) {
         THUMB[f] = r && r[f] ? 'data:image/jpeg;base64,' + r[f] : '';
-        var t = document.querySelector('.pth[data-f="' + f + '"] img'); if (t && THUMB[f]) t.src = THUMB[f];
+        if (THUMB[f]) document.querySelectorAll('.pth[data-f="' + f + '"] img, img[data-th="' + f + '"]').forEach(function (t) { t.src = THUMB[f]; });
       });
       next();
     }).withFailureHandler(function () { batch.forEach(function (f) { delete THUMB_ASK[f]; }); next(); }).wdThumbs(batch);
   }
   for (var k = 0; k < 4; k++) next();
 }
+/** A case photo's thumbnail through the app (no Google sign-in on Macie's phone, no account picker on yours). */
+function thumbInto(img, id) { img.setAttribute('data-th', id); if (THUMB[id]) img.src = THUMB[id]; else fetchThumbs([id]); }
+/** Google links open in the practice account instead of asking which account. */
+var GACCT = 'mwheeler@michaelwheelermd.com';
+function gu(u) { u = String(u || ''); var h = u.split('/')[2] || ''; if (u.indexOf('https://') !== 0 || !(h === 'google.com' || h.slice(-11) === '.google.com') || u.indexOf('authuser=') >= 0 || (INIT.role && INIT.role !== 'owner')) return u; return u + (u.indexOf('?') >= 0 ? '&' : '?') + 'authuser=' + encodeURIComponent(GACCT); }
 var pvFile = null, pvG = null;
 function viewPhoto(g) {
   var v = $('pview'), im = $('pvImg'); pvFile = null; pvG = g;
@@ -2124,7 +2129,7 @@ function vidPicker(c, st, to, onSend, onCancel) {
     grid.innerHTML = '';
     list.forEach(function (im) {
       var t = el('button', 'vt' + (sel.indexOf(im.id) >= 0 ? ' on' : '') + (im.busy ? ' busy' : '')), img = document.createElement('img');
-      img.src = im.local || ('https://drive.google.com/thumbnail?id=' + im.id + '&sz=w300'); img.alt = ''; t.appendChild(img);
+      if (im.local) img.src = im.local; else thumbInto(img, im.id); img.alt = ''; t.appendChild(img);
       var k = sel.indexOf(im.id); t.appendChild(el('span', 'vck', k >= 0 ? String(k + 1) : ''));
       if (im.busy) t.appendChild(el('span', 'spin'));
       t.onclick = function () { if (!im.id) return; var j = sel.indexOf(im.id); if (j >= 0) sel.splice(j, 1); else sel.push(im.id); draw(); };
@@ -2318,7 +2323,7 @@ function addRow(box, k, v, href) {
   if (!v) return;
   var r = el('div', 'row'); r.appendChild(el('div', 'k', k));
   var val = el('div', 'v');
-  if (href) { var a = el('a', null, v); a.href = href; a.target = '_blank'; a.rel = 'noopener'; val.appendChild(a); } else val.textContent = v;
+  if (href) { var a = el('a', null, v); a.href = gu(href); a.target = '_blank'; a.rel = 'noopener'; val.appendChild(a); } else val.textContent = v;
   r.appendChild(val); box.appendChild(r);
 }
 function phoneRow(box, txt) {
@@ -2353,7 +2358,7 @@ function openCase(i) {
     var ox = cur.opnotes, list = [{ u: cur.opnoteUrl, l: ox ? ox.first || '' : '' }].concat(ox && ox.more ? ox.more : []);
     list.forEach(function (o, k) {
       var lab = list.length === 1 ? 'Open op note' : 'Open ' + (o.l ? o.l.toLowerCase() + ' op note' : 'op note ' + (k + 1));
-      var a = el('a', 'addimg oplink', lab); a.href = o.u; a.target = '_blank'; a.rel = 'noopener'; if (k) a.style.marginTop = '8px'; on.appendChild(a);
+      var a = el('a', 'addimg oplink', lab); a.href = gu(o.u); a.target = '_blank'; a.rel = 'noopener'; if (k) a.style.marginTop = '8px'; on.appendChild(a);
     });
   }
   else on.appendChild(el('div', 'hint', 'Files itself here after Claude writes it.'));
@@ -2395,9 +2400,9 @@ function renderThumbs() {
   var box = $('thumbs'); box.innerHTML = ''; $('imgCard').classList.toggle('noimg', !imgs.length);
   imgs.forEach(function (im, i) {
     var a = el('a', 'th');
-    if (im.id) { a.href = 'https://drive.google.com/file/d/' + im.id + '/view'; a.target = '_blank'; a.rel = 'noopener'; }
     var img = document.createElement('img');
-    img.src = im.local || ('https://drive.google.com/thumbnail?id=' + im.id + '&sz=w400');
+    if (im.local) img.src = im.local; else if (im.id) thumbInto(img, im.id);
+    if (im.id) { a.href = '#'; a.onclick = function (ev) { ev.preventDefault(); var c = cur || {}; viewPhoto({ f: im.id, t: c.caseType || c.procedure || '', lv: c.levels || '', d: c.date || day }); }; }
     img.alt = 'Image ' + (i + 1);
     img.onerror = function () { img.remove(); var ph = el('div', 'ph', 'Image ' + (i + 1)); a.insertBefore(ph, a.firstChild); };
     a.appendChild(img);
