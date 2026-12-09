@@ -310,6 +310,7 @@ textarea:focus{outline:2px solid #B9D7EC}
 .rate.locked button,.cxc:disabled{opacity:.35;cursor:not-allowed}
 .tag.vd{background:var(--navy);color:#fff;font-weight:700;letter-spacing:.01em}
 .tag.vd.mdt{background:#1D4ED8;background-image:linear-gradient(#1D4ED8,#1D4ED8)}
+.claimb{margin-top:10px;display:flex;flex-wrap:wrap;gap:4px;align-items:center;justify-content:center}.claimb .hint{flex-basis:100%;font-size:13px}.claimb .addimg{margin-top:4px}
 .tag.vd.ap{background:#E5E7EB;color:#374151;border:0;padding:1px 8px}
 .tag.vd.nuv{background:#1E1206;color:#FF9A1F;border:1.5px solid #FF9A1F;padding:1px 8px}   /* orange carried by text and outline: phone browsers that force their own dark mode repaint backgrounds but leave these alone */@media (prefers-reduced-motion:reduce){.sheet,.toast{transition:none}}
 /* ---- Polish layer (Nov 2026): one calm navy surface system, quieter chrome, data in the sans, titles in the serif ---- */
@@ -849,7 +850,7 @@ function boot() {
 }
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(function (r) { r.update(); }).catch(function () {});
 // Picks up a new version on its own: checks when the app opens or comes back to the front, and reloads unless a case is open.
-var BUILD = '1796740256959';
+var BUILD = '1796821678303';
 function checkUpdate() {
   fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (v) {
     v = (v || '').trim(); if (!v || v === BUILD) return;
@@ -1458,6 +1459,19 @@ function cropImage(dataUrl, cb) {
 }
 // ---- From a photo to its case ----
 var pendingOpen = null;
+/** A case only on Dr. Edwards' list: you can add it as your own and document on it before the order arrives. */
+function claimAsk(card, c) {
+  if (INIT.role && INIT.role !== 'owner') { toast('From Dr. Edwards’ schedule. Its order hasn’t come in yet.'); return; }
+  if (card.querySelector('.claimb')) return;
+  var w = el('div', 'claimb'), b = el('button', 'addimg', 'Add to my cases'), x = el('button', 'lnk', 'Not now');
+  w.appendChild(el('div', 'hint', 'Its order hasn’t come in yet. Add it to document now; the order fills in the rest later.')); w.appendChild(b); w.appendChild(x); card.appendChild(w);
+  x.onclick = function (ev) { ev.stopPropagation(); w.remove(); };
+  b.onclick = function (ev) {
+    ev.stopPropagation(); b.disabled = true; b.textContent = 'Adding…';
+    google.script.run.withSuccessHandler(function (id) { toast('Added to your cases'); delete dayCache[day]; delete dayEap[day]; pendingOpen = id; go(day); })
+      .withFailureHandler(function (e) { b.disabled = false; b.textContent = 'Add to my cases'; toast('Not added: ' + e.message); }).wdClaimEap(c.id);
+  };
+}
 function openPhotoCase() {
   var g = pvG; if (!g) return;
   closePhoto(); pendingOpen = g.c; setTab('cases'); go(g.d);
@@ -2209,7 +2223,7 @@ function render() {
     var off = isOffCase(c), rated = !!c.difficulty, toRate = c.status === 'Needs confirmation' || (c.status === 'Performed' && !rated && c.canRate !== false && (c.date || day) <= INIT.today);
     var st = off ? 'off' : rated ? 'done' : toRate ? 'rate' : 'sched';
     var E = c.eap || null;
-    var card = el('div', 'card v2 k-' + st); card.onclick = c.eapOnly ? function () { toast('From Dr. Edwards’ schedule. Its order hasn’t come in yet.'); } : function () { openCase(i); };
+    var card = el('div', 'card v2 k-' + st); card.onclick = c.eapOnly ? function () { claimAsk(card, c); } : function () { openCase(i); };
     var L = el('div', 'cl'); L.appendChild(el('div', 'ct', E && E.st ? E.st : E && E.tp ? 'Time TBD' : c.start || '—'));
     if (E && E.ex) L.appendChild(el('div', 'cx2', '≈ ' + E.ex));
     var du = E && E.len ? dur(E.len) : c.duration; if (du) L.appendChild(el('div', 'cd', du)); card.appendChild(L);
