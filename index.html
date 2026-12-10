@@ -850,7 +850,7 @@ function boot() {
 }
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(function (r) { r.update(); }).catch(function () {});
 // Picks up a new version on its own: checks when the app opens or comes back to the front, and reloads unless a case is open.
-var BUILD = '1796821678303';
+var BUILD = '1796941542146';
 function checkUpdate() {
   fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (v) {
     v = (v || '').trim(); if (!v || v === BUILD) return;
@@ -2394,6 +2394,10 @@ function renderMoney(m) {
   var hd = el('button', 'mline on', ''); hd.appendChild(el('span', null, 'Expected case value')); hd.appendChild(el('b', null, (tot ? money(tot) : 'No estimate') + ' ▴'));
   hd.onclick = function () { renderMoney(null); }; box.appendChild(hd);
   var b = el('div', 'box'); box.appendChild(b);
+  if (!cur.order && (!INIT.role || INIT.role === 'owner')) {   // no order yet (added from Dr. Edwards' list): fill these in yourself
+    fieldEdit(b, 'Insurance', 'insurance', 'Payer, e.g. BCBS PPO');
+    fieldEdit(b, 'CPT codes', 'cpt', 'e.g. 22558, 22853, 22845');
+  }
   addRow(b, 'Expected pro fee', m.fee ? money(m.fee) : 'No estimate' + (m.group ? ' (' + m.group + ')' : ''));
   addRow(b, 'Pro fee paid', m.pfPaid && m.pfPaid.paid > 0 ? money(m.pfPaid.paid) + (m.pfPaid.payers.length ? ' (' + m.pfPaid.payers.join(', ') + ')' : '') : m.pfPaid ? 'Billed, not paid yet' : 'Not in a report yet');
   if (m.group) addRow(b, 'Payer group', m.group);
@@ -2403,6 +2407,25 @@ function renderMoney(m) {
   var pa = m.payments.reduce(function (s, p) { return s + p.a; }, 0);
   addRow(b, 'PA collected (SUSA)', m.payments.length ? money(pa) : 'None yet');
   m.payments.forEach(function (p) { addRow(b, p.d || 'Payment', money(p.a) + (p.k ? ', ' + p.k : '')); });
+}
+/** One editable line in the Finances card. Saving refreshes the expected value. */
+function fieldEdit(box, label, field, ph) {
+  var c = cur, r = el('div', 'row'); r.appendChild(el('div', 'k', label));
+  var v = el('div', 'v'), b = el('button', 'lnk', (c[field] || 'Add') + ' ✎'); v.appendChild(b); r.appendChild(v); box.appendChild(r);
+  b.onclick = function () {
+    b.style.display = 'none';
+    var w = el('div', 'oth'), inp = document.createElement('input'); inp.type = 'text'; inp.value = c[field] || ''; inp.placeholder = ph;
+    if (field === 'cpt') inp.inputMode = 'numeric';
+    var ok = el('button', 'lnk', 'Save'), no = el('button', 'lnk', 'Cancel'); w.appendChild(inp); w.appendChild(ok); w.appendChild(no); v.appendChild(w); inp.focus();
+    no.onclick = function () { w.remove(); b.style.display = ''; };
+    ok.onclick = function () {
+      ok.disabled = true; ok.textContent = 'Saving…';
+      google.script.run.withSuccessHandler(function (x) {
+        c[field] = x; delete dayCache[day]; toast(label + ' saved');
+        if (cur === c) google.script.run.withSuccessHandler(function (m) { if (cur === c) renderMoney(m); }).wdCaseMoney(c.id);
+      }).withFailureHandler(function (e) { ok.disabled = false; ok.textContent = 'Save'; toast('Not saved: ' + e.message); }).wdCaseFields(c.id, field, inp.value);
+    };
+  };
 }
 var imgs = [];
 function loadImages() {
