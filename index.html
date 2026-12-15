@@ -475,6 +475,7 @@ body.shrunk .hd .gear{width:32px;height:32px}
 .k-add{background:rgba(61,184,212,.16);color:#3DB8D4}.k-mov{background:rgba(127,169,214,.18);color:#9EC2E8}
 .k-cx{background:rgba(238,97,79,.16);color:#F08A7C}.k-pp{background:rgba(201,168,106,.18);color:#D9BC84}.k-rm{background:rgba(140,151,171,.16);color:#AEB8C9}
 .cha{font-size:12px;color:#8C97AB}
+.ibx{display:flex;gap:18px;margin-top:8px}.ibx .del{color:#F28B82}.ibt{white-space:pre-wrap;font:13px/1.45 inherit;font-family:inherit;color:#C9D3E3;max-height:50vh;overflow:auto;background:#0D1628;border-radius:8px;padding:10px;margin:8px 0 0}.ibc{display:block;width:100%;text-align:left;background:#0D1628;border:1px solid #22314D;border-radius:10px;padding:10px 12px;margin-top:8px;color:inherit;font:inherit}.ibc:active{background:#22314D}
 .chw{font-size:15.5px;font-weight:600}.chd{font-size:13.5px;color:#9AA6BA;margin-top:3px}
 .chlist{padding:4px 16px 40px}
 .pnote{margin:10px 0 12px}.pnote .pnl{font-size:13px;font-weight:600;color:#C9D3E3;margin-bottom:6px}.pnote .pnl span{font-weight:400;color:#8C97AB}
@@ -850,7 +851,7 @@ function boot() {
 }
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(function (r) { r.update(); }).catch(function () {});
 // Picks up a new version on its own: checks when the app opens or comes back to the front, and reloads unless a case is open.
-var BUILD = '1796941542146';
+var BUILD = '1797343470454';
 function checkUpdate() {
   fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (v) {
     v = (v || '').trim(); if (!v || v === BUILD) return;
@@ -931,7 +932,7 @@ function drawTodo(t) {
     if (t.inbox) parts.push(t.inbox + ' op note' + (t.inbox > 1 ? 's' : '') + ' need a case');
     b.style.display = 'none'; drawBell(CHG_N); return;   // the to-do list now lives in the bell's inbox
     b.innerHTML = ''; b.appendChild(el('b', null, 'Complete'));
-    b.appendChild(el('span', 'tx', parts.join(', ') + ' from earlier days.' + (t.note.length || t.inbox ? ' For op notes, tell Claude which case.' : '')));
+    b.appendChild(el('span', 'tx', parts.join(', ') + ' from earlier days.' + (t.note.length || t.inbox ? ' Pick the case for op notes in the alerts.' : '')));
     if (t.rate.length) b.appendChild(el('span', 'go', 'Rate ›'));
     b.setAttribute('role', 'alert'); b.style.display = '';
   }
@@ -963,8 +964,48 @@ function todoInto(L) {   // the to-do part of the inbox: cases to rate, op notes
   }
   if (t.inbox) {
     L.appendChild(el('div', 'chh', 'Op notes waiting for a case'));
-    L.appendChild(el('div', 'chr', t.inbox + (t.inbox === 1 ? ' note is' : ' notes are') + ' in the Op Notes Inbox without a match. Tell Claude which case each belongs to.'));
+    var box = el('div', ''); L.appendChild(box);
+    if (INIT.role && INIT.role !== 'owner') { box.appendChild(el('div', 'chr', t.inbox + (t.inbox === 1 ? ' note is' : ' notes are') + ' waiting for Dr. Wheeler to pick a case.')); return; }
+    box.appendChild(el('div', 'chd', 'Loading…'));
+    google.script.run.withSuccessHandler(function (n) { inboxInto(box, n); }).withFailureHandler(function (e) { box.textContent = 'Couldn’t load: ' + e.message; }).wdInboxNotes();
   }
+}
+/** Inbox op notes: read each one, put it on a case, or delete it. */
+function inboxInto(box, notes) {
+  box.innerHTML = '';
+  if (!notes.length) { box.appendChild(el('div', 'chd', 'The inbox is empty.')); return; }
+  notes.forEach(function (n) {
+    var row = el('div', 'chr'), top = el('div', 'cht'); top.appendChild(el('span', 'chk k-pp', 'Op note')); top.appendChild(el('span', 'cha', n.dos ? yLbl(n.dos) : 'No date found')); row.appendChild(top);
+    row.appendChild(el('div', 'chw', n.what || 'Procedure not read'));
+    row.appendChild(el('div', 'chd', 'Added ' + n.added));
+    var acts = el('div', 'ibx'), rd = el('button', 'lnk', 'Read'), pk = el('button', 'lnk', 'Pick case'), dl = el('button', 'lnk del', 'Delete');
+    acts.appendChild(rd); acts.appendChild(pk); acts.appendChild(dl); row.appendChild(acts);
+    var body = el('div', ''); row.appendChild(body); box.appendChild(row);
+    function done(r) { drawTodo(r.todo); var k = todoN(); if ($('chSub')) $('chSub').textContent = k ? k + ' to do' : 'Nothing to do'; inboxInto(box, r.notes); }
+    function busy(b, on, txt) { [rd, pk, dl].forEach(function (x) { x.disabled = on; }); if (txt) b.textContent = txt; row.style.opacity = on ? '.6' : ''; }
+    rd.onclick = function () { body.innerHTML = ''; if (rd.textContent === 'Hide') { rd.textContent = 'Read'; return; } rd.textContent = 'Hide'; body.appendChild(el('pre', 'ibt', n.text || '')); };
+    pk.onclick = function () {
+      body.innerHTML = ''; rd.textContent = 'Read';
+      if (!n.cands.length) { body.appendChild(el('div', 'chd', 'No cases on ' + (n.dos ? yLbl(n.dos) : 'that date') + ' or the 3 days before. Check the date of service in the note.')); return; }
+      body.appendChild(el('div', 'chd', 'Which case is this?'));
+      n.cands.forEach(function (c) {
+        var b = el('button', 'ibc'); b.appendChild(el('div', 'chw', c.when + ' · ' + c.name)); b.appendChild(el('div', 'chd', (c.what || '') + (c.has ? ' · already has a note (this becomes its second)' : '')));
+        b.onclick = function () {
+          if (!confirm('Put this op note on ' + c.when + ', ' + c.name + '?')) return;
+          busy(pk, true, 'Filing…');
+          google.script.run.withSuccessHandler(function (r) { toast('Op note filed'); done(r); })
+            .withFailureHandler(function (e) { busy(pk, false, 'Pick case'); toast('Not filed: ' + e.message); }).wdInboxAssign(n.id, c.id);
+        };
+        body.appendChild(b);
+      });
+    };
+    dl.onclick = function () {
+      if (!confirm('Delete this op note? It goes to the Drive trash for 30 days.')) return;
+      busy(dl, true, 'Deleting…');
+      google.script.run.withSuccessHandler(function (r) { toast('Deleted'); done(r); })
+        .withFailureHandler(function (e) { busy(dl, false, 'Delete'); toast('Not deleted: ' + e.message); }).wdInboxDelete(n.id);
+    };
+  });
 }
 function closeTodo() { $('tdsheet').classList.remove('on'); }
 function storeMonth(r) { var m = {}; r.days.forEach(function (x) { m[x.d] = x; }); weekCache[r.start] = m; }
