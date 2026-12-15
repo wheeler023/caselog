@@ -852,7 +852,7 @@ function boot() {
 }
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(function (r) { r.update(); }).catch(function () {});
 // Picks up a new version on its own: checks when the app opens or comes back to the front, and reloads unless a case is open.
-var BUILD = '1797355032208';
+var BUILD = '1797360595258';
 function checkUpdate() {
   fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (v) {
     v = (v || '').trim(); if (!v || v === BUILD) return;
@@ -3043,7 +3043,7 @@ function renderFin() {
   var ahead = stats.cases.filter(function (c) { return c.s === 'Scheduled' && c.d >= td && inPerFin(c.d); });   // still on the schedule: the projection
   var sel = done.concat(ahead);
   var pay = (stats.pay || []).filter(function (p) { return inPerFin(p.d); });
-  var fee = sel.reduce(function (s, c) { return s + c.f; }, 0), feeN = sel.filter(function (c) { return c.f > 0; }).length;
+  var fee = sel.reduce(function (s, c) { return s + feeE(c); }, 0), feeN = sel.filter(function (c) { return c.f > 0; }).length;
   var pa = pay.reduce(function (s, p) { return s + p.a; }, 0), awards = pay.filter(function (p) { return /Award|Additional/.test(p.k); });
   var nv = (stats.neuro && stats.neuro.value) || 0, pv = (stats.neuro && stats.neuro.pa) || 0, ncm = sel.filter(function (c) { return c.cm; }).length;
   var paSum = sel.reduce(function (s, c) { return s + (c.cm ? (c.pv != null ? c.pv : pv) : 0); }, 0);
@@ -3056,7 +3056,7 @@ function renderFin() {
   tile(tiles, money(ncm * nv), 'Expected neuromonitoring');
   tile(tiles, String(ncm) + ' of ' + sel.length, 'Commercial cases');
   if (ahead.length && done.length) {   // a month that's partly done: split it
-    var aT = ahead.reduce(function (s2, c) { return s2 + (c.f || 0) + (c.cm ? nv + (c.pv != null ? c.pv : pv) : 0); }, 0);
+    var aT = ahead.reduce(function (s2, c) { return s2 + feeE(c) + (c.cm ? nv + (c.pv != null ? c.pv : pv) : 0); }, 0);
     tile(tiles, money(total - aT), done.length + ' done', done.length ? function () { finBreakdown(done, nv, pv, null); } : null);
     tile(tiles, money(aT), ahead.length + ' still scheduled', function () { finBreakdown(ahead, nv, pv, null); });
   }
@@ -3067,7 +3067,7 @@ function finRows(sel, nv, pv) {   // per case type: cases, and the average pro f
   sel.forEach(function (c) {
     var g = o[c.t] = o[c.t] || { k: c.t, pg: (stats.pgMap || {})[c.t], n: 0, cm: 0, fee: 0, pa: 0, nr: 0, list: [] };
     var paV = c.cm ? (c.pv != null ? c.pv : pv) : 0, nrV = c.cm ? nv : 0;
-    g.n++; if (c.cm) g.cm++; g.fee += c.f || 0; g.pa += paV; g.nr += nrV; g.list.push(c);
+    g.n++; if (c.cm) g.cm++; g.fee += feeE(c); g.pa += paV; g.nr += nrV; g.list.push(c);
   });
   return Object.keys(o).map(function (k) { var g = o[k]; g.tot = g.fee + g.pa + g.nr; return g; }).sort(function (a, b) { return b.tot - a.tot; });
 }
@@ -3114,9 +3114,9 @@ function finBreakdown(list, nv, pv, g) {
   B.appendChild(el('div', 'note', g.n + ' case' + (g.n === 1 ? '' : 's') + ', ' + g.cm + ' commercial. ' + g.n + ' × ' + money(g.tot / g.n) + ' = ' + money(g.tot) + '.' + (n != null ? ' PA/IDR for ' + g.pg + ' is based on ' + n + ' paid case' + (n === 1 ? '' : 's') + ' so far.' : '')));
   g.list.slice().sort(function (a, b) { return a.d < b.d ? 1 : -1; }).forEach(function (c) {
     var paV = c.cm ? (c.pv != null ? c.pv : pv) : 0, nrV = c.cm ? nv : 0, r = el('button', 'chr');
-    var top = el('div', 'cht'); top.appendChild(el('span', 'cha', shortD(c.d))); top.appendChild(el('span', 'cha', money((c.f || 0) + paV + nrV))); r.appendChild(top);
+    var top = el('div', 'cht'); top.appendChild(el('span', 'cha', shortD(c.d))); top.appendChild(el('span', 'cha', money(feeE(c) + paV + nrV))); r.appendChild(top);
     r.appendChild(el('div', 'chw', (c.pn ? pName(c.pn) + ', ' : '') + c.ins));
-    r.appendChild(el('div', 'chd', 'Pro fee ' + (c.f ? money(c.f) : 'not estimated') + (c.cm ? ' · PA/IDR ' + money(paV) + ' · Neuro ' + money(nrV) : ' · not commercial')));
+    r.appendChild(el('div', 'chd', 'Pro fee ' + (c.f ? money(c.f) : c.fx ? money(c.fx) + ' (case-type average)' : 'not estimated') + (c.cm ? ' · PA/IDR ' + money(paV) + ' · Neuro ' + money(nrV) : ' · not commercial')));
     r.onclick = function () { closeDrill(); pendingOpen = c.id; setTab('cases'); go(c.d); };
     B.appendChild(r);
   });
@@ -3187,6 +3187,7 @@ function monthKey(isoDay, off) {
   y += Math.floor(m / 12); m = ((m % 12) + 12) % 12;
   return y + '-' + ('0' + (m + 1)).slice(-2);
 }
+function feeE(c) { return (c.f || 0) + (c.fx || 0); }   // expected pro fee, with the case-type average standing in when there isn't one
 function counted(c) { return c.s === 'Performed' || (inclUnrated && c.s === 'Needs confirmation'); }
 function inPer(c) {
   var t = stats.today;
@@ -3303,15 +3304,17 @@ function apprCard(sel) {   // ALIF vs lateral, from December 1, 2026 on (earlier
     You: tap a month for its breakdown; dollars stay hidden until you triple-tap the percent. The team sees percents only (no dollars reach their phones). */
 var paceMoney = false, paceSel = null;
 function paceCard(all, t, center) {
-  var own = !INIT.role || INIT.role === 'owner', rev = {}, first = '9999', live = all.filter(function (c) { return !/Cancelled|Postponed|Removed/.test(c.s); });
-  if (own) live.forEach(function (c) { var k = c.d.slice(0, 7); rev[k] = (rev[k] || 0) + (c.f || 0) + (c.pv || 0); });
+  var nv = (stats.neuro && stats.neuro.value) || 0, pv0 = (stats.neuro && stats.neuro.pa) || 0;
+  var own = !INIT.role || INIT.role === 'owner', rev = {}, first = '9999', live = all.filter(function (c) { return counted(c) || (c.s === 'Scheduled' && c.d >= t); });   // the Finance tab's cases
+  var ev = function (c) { return feeE(c) + (c.cm ? (c.pv != null ? c.pv : pv0) + nv : 0); };   // the Finance tab's expected total, per case
+  if (own) live.forEach(function (c) { var k = c.d.slice(0, 7); rev[k] = (rev[k] || 0) + ev(c); });
   else rev = stats.mrev || {};
   Object.keys(rev).forEach(function (k) { if (rev[k] > 0 && k < first) first = k; });
   function base(mk) { var n = 0, sum = 0; for (var i = 1; i <= 12; i++) { var k = monthKey(mk + '-01', -i); if (k < first) break; n++; sum += rev[k] || 0; } return n >= 3 && sum > 0 ? { avg: sum / n, n: n } : null; }
   if (!base(center)) return;
   var keys = []; for (var i = -12; i <= 2; i++) keys.push(monthKey(center + '-01', i));
   var tm = t.slice(0, 7), rows = keys.map(function (mk) { var b = base(mk); return { mk: mk, v: rev[mk] || 0, b: b, pct: b ? Math.round(100 * (rev[mk] || 0) / b.avg) : null, open: mk >= tm }; });
-  var me = rows[12], c = card('Busyness', 'Expected revenue booked against your average month over the 12 months before it.' + (me.open ? ' This month and later are still filling.' : ''));
+  var me = rows[12], c = card('Busyness', 'Expected revenue booked (the same total as the Finance tab) against your average month over the 12 months before it.' + (me.open ? ' This month and later are still filling.' : ''));
   var hero = el('div', 'pace'); c.appendChild(hero);
   var tone = function (p) { return p == null ? 'pz' : p >= 115 ? 'pg' : p >= 90 ? 'pm' : 'pl'; };
   function drawHero() {
@@ -3345,10 +3348,11 @@ function paceCard(all, t, center) {
     det.innerHTML = '';
     var list = live.filter(function (x) { return x.d.slice(0, 7) === r.mk; });
     det.appendChild(el('div', 'pdh', MONF[+r.mk.slice(5) - 1] + ' ' + r.mk.slice(0, 4) + ': ' + (r.pct == null ? 'not enough history' : r.pct + '% of average') + (r.open ? ' (booked so far)' : '')));
-    var by = {}; list.forEach(function (x) { by[x.t || 'Other'] = (by[x.t || 'Other'] || 0) + (x.f || 0) + (x.pv || 0); });
+    var by = {}; list.forEach(function (x) { by[x.t || 'Other'] = (by[x.t || 'Other'] || 0) + ev(x); });
     var drv = Object.keys(by).sort(function (a, b) { return by[b] - by[a]; })[0];
-    var fee = list.reduce(function (s, x) { return s + (x.f || 0); }, 0), pa = list.reduce(function (s, x) { return s + (x.pv || 0); }, 0);
-    var lines = paceMoney ? [['Expected revenue', '$' + Math.round(r.v).toLocaleString()], ['Pro fee', '$' + Math.round(fee).toLocaleString()], ['PA / IDR', '$' + Math.round(pa).toLocaleString()]] : [];
+    var fee = list.reduce(function (s, x) { return s + feeE(x); }, 0), pa = list.reduce(function (s, x) { return s + (x.cm ? (x.pv != null ? x.pv : pv0) : 0); }, 0), nr = list.filter(function (x) { return x.cm; }).length * nv;
+    var nEst = list.filter(function (x) { return x.fx; }).length;
+    var lines = paceMoney ? [['Expected revenue', '$' + Math.round(r.v).toLocaleString()], ['Pro fee' + (nEst ? ' (' + nEst + ' estimated)' : ''), '$' + Math.round(fee).toLocaleString()], ['PA / IDR', '$' + Math.round(pa).toLocaleString()], ['Neuromonitoring', '$' + Math.round(nr).toLocaleString()]] : [];
     lines.push(['Cases', String(list.length)]);
     if (drv && r.v) lines.push(['Top driver', drv + ', ' + Math.round(100 * by[drv] / r.v) + '%']);
     lines.forEach(function (p) { var x = el('div', 'pdr'); x.appendChild(el('span', 'note', p[0])); x.appendChild(el('span', null, p[1])); det.appendChild(x); });
