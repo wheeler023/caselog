@@ -92,6 +92,7 @@ textarea:focus{outline:2px solid #9EC5E0;border-color:transparent}
 .col .bar.sch{background:transparent;box-shadow:inset 0 0 0 200px #D3B98C;margin-bottom:2px}
 .col .v{font-size:11px;color:#CAD1E6;margin-bottom:2px;font-variant-numeric:tabular-nums}
 .col.sel .v{font-weight:700}.col.sel{background:rgba(79,123,217,.12);border-radius:6px}.pair{display:flex;align-items:flex-end;gap:1px;width:100%;height:100%;justify-content:center}.bw{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0}.col .bar.prv{background:transparent;box-shadow:inset 0 0 0 200px #9AA1AE}.col .v.pv{color:#828A9A;font-size:10px}.bw .v{font-size:10px}.cols.c3{gap:18px;padding:0 6px}.cols.c3 .pair{gap:6px}.cols.c3 .bar{max-width:44px}.cols.c3 .v{font-size:14px;font-weight:700}.cols.c3 .v.pv{font-size:13px;font-weight:600}.xl.c3{gap:18px;padding:0 6px}.xl.c3 span{font-size:13px}
+.pace{margin:2px 0 10px}.pace .pn{font-size:34px;font-weight:800;line-height:1.1}.cols.pc{position:relative}.p100{position:absolute;left:0;right:0;border-top:1px dashed #828A9A;pointer-events:none}.p100 span{position:absolute;right:0;top:-15px;font-size:10px;color:#828A9A}
 .xl{display:flex;gap:4px;margin-top:4px}.xl span{flex:1;min-width:0;text-align:center;font-size:10px;color:#828A9A}
 .lg{display:flex;gap:14px;font-size:12px;color:#828A9A;margin-top:8px}.sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
 .hb{display:grid;grid-template-columns:minmax(96px,40%) 1fr 84px;align-items:center;gap:8px;padding:5px 0;font-size:14px}
@@ -851,7 +852,7 @@ function boot() {
 }
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(function (r) { r.update(); }).catch(function () {});
 // Picks up a new version on its own: checks when the app opens or comes back to the front, and reloads unless a case is open.
-var BUILD = '1797343470454';
+var BUILD = '1797344461589';
 function checkUpdate() {
   fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (v) {
     v = (v || '').trim(); if (!v || v === BUILD) return;
@@ -3296,6 +3297,38 @@ function apprCard(sel) {   // ALIF vs lateral, from December 1, 2026 on (earlier
   c.appendChild(tb);
   var miss = rows[0].n + rows[1].n - rows[0].tn - rows[1].tn; if (miss > 0) c.appendChild(el('div', 'note', miss + ' case' + (miss === 1 ? '' : 's') + ' still waiting on room times from Dr. Edwards.'));
 }
+/** Each month's booked cases (done + still scheduled, not cancelled) as a % of your average month over the 12 months before it. */
+function paceCard(all, t, center) {
+  var live = all.filter(function (c) { return !/Cancelled|Postponed|Removed/.test(c.s); }), by = {}, first = '9999';
+  live.forEach(function (c) { var k = c.d.slice(0, 7); by[k] = (by[k] || 0) + 1; if (k < first) first = k; });
+  function base(mk) {   // average of the 12 months before mk (only months the log covers)
+    var n = 0, sum = 0; for (var i = 1; i <= 12; i++) { var k = monthKey(mk + '-01', -i); if (k < first) break; n++; sum += by[k] || 0; }
+    return n >= 3 ? { avg: sum / n, n: n } : null;
+  }
+  var cur = center, b0 = base(cur);
+  if (!b0) return;
+  var keys = []; for (var i = -8; i <= 3; i++) keys.push(monthKey(cur + '-01', i));
+  var rows = keys.map(function (mk) { var bb = base(mk); return { mk: mk, n: by[mk] || 0, pct: bb ? Math.round(100 * (by[mk] || 0) / bb.avg) : null, fut: mk > t.slice(0, 7), now: mk === t.slice(0, 7) }; });
+  var me = rows[8], c = card('Busyness vs your average month',
+    'Booked cases (done plus still scheduled) against your average month over the 12 months before. 100% is an average month.');
+  var hd = el('div', 'pace'); hd.appendChild(el('div', 'pn', me.pct + '%'));
+  hd.appendChild(el('div', 'note', MONF[+cur.slice(5) - 1] + ' ' + cur.slice(0, 4) + ': ' + me.n + ' booked vs ' + b0.avg.toFixed(1) + ' in an average month' + (b0.n < 12 ? ' (' + b0.n + ' months of history)' : '') +
+    (me.fut || me.now ? '. More bookings will raise this.' : '.')));
+  c.appendChild(hd);
+  var top = Math.max(150, Math.max.apply(null, rows.map(function (r) { return r.pct || 0; }))), cols = el('div', 'cols pc'), xl = el('div', 'xl');
+  var ln = el('div', 'p100'); ln.style.bottom = (100 / top * 112) + 'px'; ln.appendChild(el('span', null, '100%')); cols.appendChild(ln);
+  rows.forEach(function (r) {
+    var col = el('div', 'col' + (r.mk === cur ? ' sel' : '')); col.appendChild(el('div', 'v', r.pct == null ? '' : r.pct + '%'));
+    if (r.pct) { var bar = el('div', 'bar' + (r.fut || r.now ? ' sch' : '')); bar.style.height = (r.pct / top * 112) + 'px'; col.appendChild(bar); }
+    col.setAttribute('aria-label', MONF[+r.mk.slice(5) - 1] + ' ' + r.mk.slice(0, 4) + ': ' + (r.pct == null ? 'not enough history' : r.pct + '% of an average month, ' + r.n + ' booked'));
+    col.onclick = function () { setSel(+r.mk.slice(0, 4), +r.mk.slice(5)); };
+    cols.appendChild(col); xl.appendChild(el('span', null, MON[+r.mk.slice(5) - 1].slice(0, 1) + (r.mk.slice(5) === '01' ? "'" + r.mk.slice(2, 4) : '')));
+  });
+  c.appendChild(cols); c.appendChild(xl);
+  var lg = el('div', 'lg');
+  [['#B9D7EC', 'Past months'], ['#D3B98C', 'This month and ahead, booked so far']].forEach(function (p) { var s = el('span'), w = el('span', 'sw'); w.style.boxShadow = 'inset 0 0 0 10px ' + p[0]; s.appendChild(w); s.appendChild(document.createTextNode(p[1])); lg.appendChild(s); });
+  c.appendChild(lg);
+}
 function renderStats() {
   cardTarget = 'sBody';
   var b = $('sBody'); b.innerHTML = ''; if (!stats) return;
@@ -3351,6 +3384,7 @@ function renderStats() {
   [['#9AA1AE', 'Last year'], ['#B9D7EC', 'This year'], ['#D3B98C', 'Scheduled']].forEach(function (p) { var s = el('span'), w = el('span', 'sw'); w.style.boxShadow = 'inset 0 0 0 10px ' + p[0]; s.appendChild(w); s.appendChild(document.createTextNode(p[1])); lg.appendChild(s); });
   mc.appendChild(lg); mc.appendChild(info);
 
+  paceCard(all, t, center);
   drillBars('By case type', '', sel, function (c) { return c.t; });
   if (sel.some(function (x) { return x.d >= APPR_FROM; })) apprCard(sel);   // ALIF vs lateral: only once December 2026 cases exist
   var msl = milestones().filter(function (m) { return inPer({ d: m.d }); }).slice(-10).reverse();
