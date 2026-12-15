@@ -852,7 +852,7 @@ function boot() {
 }
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(function (r) { r.update(); }).catch(function () {});
 // Picks up a new version on its own: checks when the app opens or comes back to the front, and reloads unless a case is open.
-var BUILD = '1797344461589';
+var BUILD = '1797345441197';
 function checkUpdate() {
   fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (v) {
     v = (v || '').trim(); if (!v || v === BUILD) return;
@@ -2275,6 +2275,10 @@ function render() {
     if (proc) m.appendChild(el('div', 'cp', proc));
     if (!rmode && !smode && E && E.ia != null && prevPb != null) { var tov = E.ia - prevPb; if (tov >= 0 && tov <= 120) m.appendChild(el('div', 'ca tov', 'Turnover ' + dur(tov))); }
     if (E && E.a) m.appendChild(el('div', 'ca', 'In OR ' + E.a + (E.b ? ', PACU ' + E.b + ' (' + dur(E.am) + ')' : ', in progress')));
+    if (E && E.tm && !off && (E.b || (c.date || day) < INIT.today)) {   // the case is over: who was in the room, from Dr. Edwards
+      var tl = [E.tm.sc && 'Scrub ' + E.tm.sc, E.tm.ci && 'Circ ' + E.tm.ci, E.tm.an && 'Anes ' + E.tm.an].filter(Boolean).join(' · ');
+      m.appendChild(el('div', 'ca tmn', tl));
+    }
     if (E && E.pb != null && !off) prevPb = E.pb;
     var bits = el('div', 'cb');
     if (c.eapOnly) bits.appendChild(el('span', 'tag', 'From Dr. Edwards'));
