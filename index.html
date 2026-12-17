@@ -92,7 +92,7 @@ textarea:focus{outline:2px solid #9EC5E0;border-color:transparent}
 .col .bar.sch{background:transparent;box-shadow:inset 0 0 0 200px #D3B98C;margin-bottom:2px}
 .col .v{font-size:11px;color:#CAD1E6;margin-bottom:2px;font-variant-numeric:tabular-nums}
 .col.sel .v{font-weight:700}.col.sel{background:rgba(79,123,217,.12);border-radius:6px}.pair{display:flex;align-items:flex-end;gap:1px;width:100%;height:100%;justify-content:center}.bw{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0}.col .bar.prv{background:transparent;box-shadow:inset 0 0 0 200px #9AA1AE}.col .v.pv{color:#828A9A;font-size:10px}.bw .v{font-size:10px}.cols.c3{gap:18px;padding:0 6px}.cols.c3 .pair{gap:6px}.cols.c3 .bar{max-width:44px}.cols.c3 .v{font-size:14px;font-weight:700}.cols.c3 .v.pv{font-size:13px;font-weight:600}.xl.c3{gap:18px;padding:0 6px}.xl.c3 span{font-size:13px}
-.pace{margin:4px 0 12px;user-select:none;-webkit-user-select:none}.phd{display:flex;align-items:baseline;gap:10px}.pace .pn{font-size:34px;font-weight:800;line-height:1.1}.pbar{position:relative;height:10px;border-radius:5px;background:#1F2328;margin:10px 0 4px}.pfill{position:absolute;left:0;top:0;bottom:0;border-radius:5px}.pavg{position:absolute;left:50%;top:-4px;bottom:-4px;border-left:2px solid #E6EAF0}.pax{display:flex;justify-content:space-between;font-size:11px;color:#828A9A}.pmo{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.pmc{background:#0D1628;border-radius:8px;padding:8px 10px}.pmv{font-size:17px;font-weight:700}.pcap{margin:0 0 6px}.pgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.ptile{border:0;border-radius:6px;padding:6px 0;font:inherit;font-size:12px;line-height:1.3;text-align:center}.ptile.cur{box-shadow:inset 0 0 0 1.5px #E6EAF0}.ptile.fut{opacity:.6}.ptp{font-weight:700}.pg{background:rgba(29,158,117,.25);color:#5DCAA5}.pm{background:#1F2328;color:#C9D3E3}.pl{background:rgba(186,117,23,.25);color:#EF9F27}.pz{background:#151A22;color:#828A9A}.pfill.pg{background:#1D9E75}.pfill.pm{background:#878787}.pfill.pl{background:#BA7517}.pdet:not(:empty){margin-top:12px;border-top:1px solid #1F2328;padding-top:10px}.pdh{font-weight:700;margin-bottom:6px}.pdr{display:flex;justify-content:space-between;padding:3px 0;font-size:14px}
+.pace{margin:4px 0 12px;user-select:none;-webkit-user-select:none}.phd{display:flex;align-items:baseline;gap:10px}.pace .pn{font-size:34px;font-weight:800;line-height:1.1}.pbar{position:relative;height:10px;border-radius:5px;background:#1F2328;margin:10px 0 4px}.pfill{position:absolute;left:0;top:0;bottom:0;border-radius:5px}.pavg{position:absolute;left:50%;top:-4px;bottom:-4px;border-left:2px solid #E6EAF0}.pax{display:flex;justify-content:space-between;font-size:11px;color:#828A9A}.pmo{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.pmc{background:#0D1628;border-radius:8px;padding:8px 10px}.pmv{font-size:17px;font-weight:700}.pcap{margin:0 0 6px}.pgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.ptile{border:0;border-radius:6px;padding:6px 0;font:inherit;font-size:12px;line-height:1.3;text-align:center}.ptile.cur{box-shadow:inset 0 0 0 1.5px #E6EAF0}.ptile.fut{opacity:.6}.ptp{font-weight:700}.ptn{font-size:10.5px;opacity:.8}.pyt{margin-top:8px}.pg{background:rgba(29,158,117,.25);color:#5DCAA5}.pm{background:#1F2328;color:#C9D3E3}.pl{background:rgba(186,117,23,.25);color:#EF9F27}.pz{background:#151A22;color:#828A9A}.pfill.pg{background:#1D9E75}.pfill.pm{background:#878787}.pfill.pl{background:#BA7517}.pdet:not(:empty){margin-top:12px;border-top:1px solid #1F2328;padding-top:10px}.pdh{font-weight:700;margin-bottom:6px}.pdr{display:flex;justify-content:space-between;padding:3px 0;font-size:14px}
 .xl{display:flex;gap:4px;margin-top:4px}.xl span{flex:1;min-width:0;text-align:center;font-size:10px;color:#828A9A}
 .lg{display:flex;gap:14px;font-size:12px;color:#828A9A;margin-top:8px}.sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
 .hb{display:grid;grid-template-columns:minmax(96px,40%) 1fr 84px;align-items:center;gap:8px;padding:5px 0;font-size:14px}
@@ -645,7 +645,7 @@ button.effc{display:block;width:100%;text-align:left;font-family:inherit;color:i
  <div class="sp" id="pushBox"></div>
  <div class="sp" id="teamBox" style="padding-top:0"></div>
 </div>
-<nav class="tabs"><button id="tCases" class="on" onclick="setTab('cases')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Schedule</button><button id="tStats" onclick="setTab('stats')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 20v-8M12 20V5M19 20v-5"/></svg>Metrics</button><button id="tPhotos" onclick="setTab('photos')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="15" rx="2"/><circle cx="12" cy="12.5" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></svg>Photos</button><button id="tImp" style="display:none" onclick="setTab('imp')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8l-1 3H9z"/><path d="M12 6v15M9 9l6 2M9 13l6 2M9 17l6 2"/></svg>Implants</button><button id="tAsk" style="display:none" onclick="openAsk()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M9 10h.01M12 10h.01M15 10h.01"/></svg>Ask</button><button id="tFin" onclick="setTab('fin')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg>Finance</button></nav>
+<nav class="tabs"><button id="tCases" class="on" onclick="setTab('cases')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Schedule</button><button id="tStats" onclick="setTab('stats')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 20v-8M12 20V5M19 20v-5"/></svg>Metrics</button><button id="tPhotos" onclick="setTab('photos')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="15" rx="2"/><circle cx="12" cy="12.5" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></svg>Photos</button><button id="tImp" style="display:none" onclick="setTab('imp')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8l-1 3H9z"/><path d="M12 6v15M9 9l6 2M9 13l6 2M9 17l6 2"/></svg>Implants</button><button id="tFin" onclick="setTab('fin')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg>Finance</button></nav>
 
 <div class="sheet" id="recap">
  <div class="sh"><button onclick="closeRecap()">‹ Back</button><div class="ttl"><b id="rcTitle">Recap</b><span></span></div></div>
@@ -852,7 +852,7 @@ function boot() {
 }
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(function (r) { r.update(); }).catch(function () {});
 // Picks up a new version on its own: checks when the app opens or comes back to the front, and reloads unless a case is open.
-var BUILD = '1797360595258';
+var BUILD = '1797466543239';
 function checkUpdate() {
   fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (v) {
     v = (v || '').trim(); if (!v || v === BUILD) return;
@@ -1056,7 +1056,7 @@ if (INIT.month) storeMonth(INIT.month);
 if (INIT.todo) drawTodo(INIT.todo); else setTimeout(loadTodo, 400);
 if (!window.__PHONE && INIT.phoneApp) $('getApp').style.display = '';   // only in the Google page, never in the phone app
 var TEAM = INIT.role === 'team';
-if (TEAM) { $('tAsk').style.display = 'none'; $('askBtn').style.display = 'none'; $('tFin').style.display = 'none'; $('moneyCard').style.display = 'none'; }   // team phones: no finances anywhere
+if (TEAM) { $('askBtn').style.display = 'none'; $('tFin').style.display = 'none'; $('moneyCard').style.display = 'none'; }   // team phones: no finances anywhere
 function drawPush() {   // your phone app only: the 7 pm rating reminder
   var box = $('pushBox'); if (!box) return; box.innerHTML = '';
   if (TEAM || !window.__PHONE || !('PushManager' in window) || !navigator.serviceWorker) return;
@@ -2403,7 +2403,8 @@ function openCase(i) {
 
   var b = $('cInfo'); b.innerHTML = '';
   addRow(b, 'DOB', cur.dob); phoneRow(b, cur.phone);   // age and sex are in the top bar
-  addRow(b, 'Insurance', cur.insurance); addRow(b, 'CPT', cur.cpt); addRow(b, 'Diagnosis', cur.dx);
+  if (INIT.role && INIT.role !== 'owner') { addRow(b, 'Insurance', cur.insurance); addRow(b, 'CPT', cur.cpt); }   // yours are in Finances
+  addRow(b, 'Diagnosis', cur.dx);
   if (!/mcfarland/i.test(cur.assistant || '')) addRow(b, 'Assistant', cur.assistant);   // the usual team, room and anesthesia only show when different
   if (!/^general/i.test(cur.anesthesia || '')) addRow(b, 'Anesthesia', cur.anesthesia); addRow(b, 'Stay', cur.stay);
   addRow(b, 'Position', cur.position); if (!/texas institute/i.test(cur.facility || '')) addRow(b, 'Facility', cur.facility);
@@ -2441,11 +2442,11 @@ function renderMoney(m) {
   if (!cur.order && (!INIT.role || INIT.role === 'owner')) {   // no order yet (added from Dr. Edwards' list): fill these in yourself
     fieldEdit(b, 'Insurance', 'insurance', 'Payer, e.g. BCBS PPO');
     fieldEdit(b, 'CPT codes', 'cpt', 'e.g. 22558, 22853, 22845');
-  }
+  } else { addRow(b, 'Insurance', cur.insurance); addRow(b, 'CPT codes', cur.cpt); }
   addRow(b, 'Expected pro fee', m.fee ? money(m.fee) : 'No estimate' + (m.group ? ' (' + m.group + ')' : ''));
   addRow(b, 'Pro fee paid', m.pfPaid && m.pfPaid.paid > 0 ? money(m.pfPaid.paid) + (m.pfPaid.payers.length ? ' (' + m.pfPaid.payers.join(', ') + ')' : '') : m.pfPaid ? 'Billed, not paid yet' : 'Not in a report yet');
   if (m.group) addRow(b, 'Payer group', m.group);
-  if (m.expected) addRow(b, 'Billed CPTs', m.expected);
+  if (m.expected && String(m.expected).replace(/s/g, '') !== String(cur.cpt || '').replace(/s/g, '')) addRow(b, 'Billed CPTs', m.expected);   // only when it differs from the order's codes
   addRow(b, 'Expected PA/IDR', m.commercial ? money(m.pa) + (m.paGroup ? ' (' + m.paGroup + ' average)' : '') : 'Not counted (not commercial)');
   addRow(b, 'Neuro', m.commercial ? money(m.neuro) + ' over 12 months' : 'Not counted (not commercial)');
   var pa = m.payments.reduce(function (s, p) { return s + p.a; }, 0);
@@ -2804,7 +2805,7 @@ function setTab(t) {
   document.body.classList.toggle('offhome', t !== 'cases');
   $('vCases').style.display = t === 'cases' ? '' : 'none';
   $('vStats').style.display = t === 'stats' ? '' : 'none';
-  $('vFin').style.display = t === 'fin' ? '' : 'none'; $('vAsk').style.display = t === 'ask' ? '' : 'none'; $('tAsk').className = t === 'ask' ? 'on' : ''; $('vImp').style.display = t === 'imp' ? '' : 'none'; $('vPhotos').style.display = t === 'photos' ? '' : 'none'; $('tPhotos').className = t === 'photos' ? 'on' : '';
+  $('vFin').style.display = t === 'fin' ? '' : 'none'; $('vAsk').style.display = t === 'ask' ? '' : 'none'; $('vImp').style.display = t === 'imp' ? '' : 'none'; $('vPhotos').style.display = t === 'photos' ? '' : 'none'; $('tPhotos').className = t === 'photos' ? 'on' : '';
   $('tCases').className = t === 'cases' ? 'on' : ''; $('tStats').className = t === 'stats' ? 'on' : ''; $('tFin').className = t === 'fin' ? 'on' : ''; $('tImp').className = t === 'imp' ? 'on' : '';
   window.scrollTo(0, 0);
   if (t !== 'fin' && !backToFin) hideMoney();   // a trip from Billing into a case and back keeps the amounts showing
@@ -3303,7 +3304,7 @@ function apprCard(sel) {   // ALIF vs lateral, from December 1, 2026 on (earlier
 /** Busyness: each month's expected revenue booked (pro fee + PA/IDR, done or still scheduled, not cancelled) as a % of the average month over the 12 months before it.
     You: tap a month for its breakdown; dollars stay hidden until you triple-tap the percent. The team sees percents only (no dollars reach their phones). */
 var paceMoney = false, paceSel = null;
-function paceCard(all, t, center) {
+function paceCard(all, t, center, ytdLine) {
   var nv = (stats.neuro && stats.neuro.value) || 0, pv0 = (stats.neuro && stats.neuro.pa) || 0;
   var own = !INIT.role || INIT.role === 'owner', rev = {}, first = '9999', live = all.filter(function (c) { return counted(c) || (c.s === 'Scheduled' && c.d >= t); });   // the Finance tab's cases
   var ev = function (c) { return feeE(c) + (c.cm ? (c.pv != null ? c.pv : pv0) + nv : 0); };   // the Finance tab's expected total, per case
@@ -3313,7 +3314,8 @@ function paceCard(all, t, center) {
   function base(mk) { var n = 0, sum = 0; for (var i = 1; i <= 12; i++) { var k = monthKey(mk + '-01', -i); if (k < first) break; n++; sum += rev[k] || 0; } return n >= 3 && sum > 0 ? { avg: sum / n, n: n } : null; }
   if (!base(center)) return;
   var keys = []; for (var i = -12; i <= 2; i++) keys.push(monthKey(center + '-01', i));
-  var tm = t.slice(0, 7), rows = keys.map(function (mk) { var b = base(mk); return { mk: mk, v: rev[mk] || 0, b: b, pct: b ? Math.round(100 * (rev[mk] || 0) / b.avg) : null, open: mk >= tm }; });
+  var cnt = {}; live.forEach(function (c) { var k = c.d.slice(0, 7); cnt[k] = (cnt[k] || 0) + 1; });
+  var tm = t.slice(0, 7), rows = keys.map(function (mk) { var b = base(mk); return { mk: mk, n: cnt[mk] || 0, v: rev[mk] || 0, b: b, pct: b ? Math.round(100 * (rev[mk] || 0) / b.avg) : null, open: mk >= tm }; });
   var me = rows[12], c = card('Busyness', 'Expected revenue booked (the same total as the Finance tab) against your average month over the 12 months before it.' + (me.open ? ' This month and later are still filling.' : ''));
   var hero = el('div', 'pace'); c.appendChild(hero);
   var tone = function (p) { return p == null ? 'pz' : p >= 115 ? 'pg' : p >= 90 ? 'pm' : 'pl'; };
@@ -3322,6 +3324,7 @@ function paceCard(all, t, center) {
     var top = el('div', 'phd'); top.appendChild(el('span', 'pn', me.pct + '%')); top.appendChild(el('span', 'note', MONF[+center.slice(5) - 1] + ' ' + center.slice(0, 4))); hero.appendChild(top);
     var bar = el('div', 'pbar'), fill = el('div', 'pfill ' + tone(me.pct)); fill.style.width = Math.min(100, me.pct / 2) + '%'; bar.appendChild(fill); bar.appendChild(el('div', 'pavg')); hero.appendChild(bar);
     var ax = el('div', 'pax'); ['0', 'Average', '200%'].forEach(function (x) { ax.appendChild(el('span', null, x)); }); hero.appendChild(ax);
+    hero.appendChild(el('div', 'note pyt', me.n + (me.n === 1 ? ' case' : ' cases') + ' this month. ' + (ytdLine || '')));
     if (own && paceMoney) {
       var g = el('div', 'pmo');
       [['Booked', me.v], ['Average month', me.b.avg]].forEach(function (p) { var x = el('div', 'pmc'); x.appendChild(el('div', 'note', p[0])); x.appendChild(el('div', 'pmv', '$' + Math.round(p[1]).toLocaleString())); g.appendChild(x); });
@@ -3340,6 +3343,7 @@ function paceCard(all, t, center) {
     var b = el('button', 'ptile ' + tone(r.pct) + (r.mk === center ? ' cur' : '') + (r.mk > tm ? ' fut' : ''));
     b.appendChild(el('div', null, MON[+r.mk.slice(5) - 1] + (r.mk.slice(5) === '01' || r === rows[0] ? " '" + r.mk.slice(2, 4) : '')));
     b.appendChild(el('div', 'ptp', r.pct == null ? '–' : r.pct + '%'));
+    b.appendChild(el('div', 'ptn', r.n + (r.n === 1 ? ' case' : ' cases')));
     b.setAttribute('aria-label', MONF[+r.mk.slice(5) - 1] + ' ' + r.mk.slice(0, 4) + ': ' + (r.pct == null ? 'not enough history' : r.pct + '% of an average month'));
     if (own) b.onclick = function () { paceSel = paceSel === r ? null : r; if (paceSel) detail(r); else det.innerHTML = ''; }; else b.tabIndex = -1;
     grid.appendChild(b);
@@ -3380,42 +3384,11 @@ function renderStats() {
 
   var cy = selY || +t.slice(0, 4), py = cy - 1;
   var center = per === 'sel' && selY && selM ? selY + '-' + ('0' + selM).slice(-2) : t.slice(0, 7);
-  var keys = [monthKey(center + '-01', -1), center, monthKey(center + '-01', 1)];   // three months: before, this one, after
-  var data = keys.map(function (mk) {
-    var pk = (+mk.slice(0, 4) - 1) + mk.slice(4);
-    var inM = all.filter(function (c) { return c.d.slice(0, 7) === mk; }), done = inM.filter(counted);
-    return { mk: mk, done: done.length, sch: inM.filter(function (c) { return c.s === 'Scheduled'; }).length, prev: all.filter(function (c) { return c.d.slice(0, 7) === pk && counted(c); }).length };
-  });
   var thruM = cy === +t.slice(0, 4) ? +t.slice(5, 7) : 12;   // year to date vs the same months last year
   var ytd = 0, pytd = 0;
   all.forEach(function (c) { if (!counted(c)) return; var y = +c.d.slice(0, 4), m = +c.d.slice(5, 7); if (m > thruM) return; if (y === cy) ytd++; else if (y === py) pytd++; });
   var diff = pytd ? Math.round(100 * (ytd - pytd) / pytd) : null;
-  var span = thruM === 12 ? 'Full year' : 'Jan–' + MON[thruM - 1];
-  var mc = card('Cases by month', 'This year next to last year. ' + cy + ' ' + span + ': ' + ytd + ' vs ' + pytd + (diff === null ? '' : ' (' + (diff >= 0 ? '+' : '') + diff + '%)') + '.');
-  var max = Math.max(1, Math.max.apply(null, data.map(function (d) { return Math.max(d.done + d.sch, d.prev); })));
-  var cols = el('div', 'cols c3'), xl = el('div', 'xl c3'), info = el('div', 'note'); info.style.margin = '8px 0 0'; info.textContent = ' ';
-  data.forEach(function (d) {
-    var col = el('div', 'col'), tot = d.done + d.sch, pair = el('div', 'pair');
-    var pw = el('div', 'bw'); pw.appendChild(el('div', 'v pv', String(d.prev)));
-    if (d.prev) { var pb = el('div', 'bar prv'); pb.style.height = (d.prev / max * 112) + 'px'; pw.appendChild(pb); }
-    var cw = el('div', 'bw'); cw.appendChild(el('div', 'v', String(tot)));
-    if (d.sch) { var sb = el('div', 'bar sch'); sb.style.height = (d.sch / max * 112) + 'px'; cw.appendChild(sb); }
-    if (d.done) { var x = el('div', 'bar'); x.style.height = (d.done / max * 112) + 'px'; if (d.sch) x.style.borderRadius = '0'; cw.appendChild(x); }
-    pair.appendChild(pw); pair.appendChild(cw); col.appendChild(pair);
-    if (d.mk === center) col.className = 'col sel';
-    col.setAttribute('aria-label', MON[+d.mk.slice(5) - 1] + ': ' + tot + ' this year, ' + d.prev + ' last year');
-    col.onclick = function () { setSel(+d.mk.slice(0, 4), +d.mk.slice(5)); };
-    cols.appendChild(col);
-    xl.appendChild(el('span', null, MON[+d.mk.slice(5) - 1] + (d.mk.slice(0, 4) !== center.slice(0, 4) ? ' ' + d.mk.slice(2, 4) : '')));
-  });
-  var cd = data[1], ct = cd.done + cd.sch;
-  info.textContent = MON[+center.slice(5) - 1] + ': ' + ct + ' this year' + (cd.sch ? ' (' + cd.sch + ' still scheduled)' : '') + ' vs ' + cd.prev + ' last year' + (cd.prev ? ' (' + (ct >= cd.prev ? '+' : '') + Math.round(100 * (ct - cd.prev) / cd.prev) + '%)' : '') + '.';
-  mc.appendChild(cols); mc.appendChild(xl);
-  var lg = el('div', 'lg');
-  [['#9AA1AE', 'Last year'], ['#B9D7EC', 'This year'], ['#D3B98C', 'Scheduled']].forEach(function (p) { var s = el('span'), w = el('span', 'sw'); w.style.boxShadow = 'inset 0 0 0 10px ' + p[0]; s.appendChild(w); s.appendChild(document.createTextNode(p[1])); lg.appendChild(s); });
-  mc.appendChild(lg); mc.appendChild(info);
-
-  paceCard(all, t, center);
+  paceCard(all, t, center, cy + ' ' + (thruM === 12 ? 'full year' : 'Jan to ' + MON[thruM - 1]) + ': ' + ytd + ' cases vs ' + pytd + ' last year' + (diff === null ? '' : ' (' + (diff >= 0 ? '+' : '') + diff + '%)') + '.');
   drillBars('By case type', '', sel, function (c) { return c.t; });
   if (sel.some(function (x) { return x.d >= APPR_FROM; })) apprCard(sel);   // ALIF vs lateral: only once December 2026 cases exist
   var msl = milestones().filter(function (m) { return inPer({ d: m.d }); }).slice(-10).reverse();
