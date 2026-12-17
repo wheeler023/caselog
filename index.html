@@ -852,7 +852,7 @@ function boot() {
 }
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(function (r) { r.update(); }).catch(function () {});
 // Picks up a new version on its own: checks when the app opens or comes back to the front, and reloads unless a case is open.
-var BUILD = '1797467467300';
+var BUILD = '1797467624991';
 function checkUpdate() {
   fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (v) {
     v = (v || '').trim(); if (!v || v === BUILD) return;
@@ -3320,7 +3320,7 @@ function paceCard(all, t, center, ytdLine) {
   var keys = []; for (var i = -12; i <= 2; i++) keys.push(monthKey(center + '-01', i));
   var cnt = {}; live.forEach(function (c) { var k = c.d.slice(0, 7); cnt[k] = (cnt[k] || 0) + 1; });
   var tm = t.slice(0, 7), rows = keys.map(function (mk) { var b = base(mk); return { mk: mk, n: cnt[mk] || 0, v: rev[mk] || 0, b: b, pct: b ? Math.round(100 * (rev[mk] || 0) / b.avg) : null, open: mk >= tm }; });
-  var me = rows[12], c = card('Workload', 'Expected revenue vs your average month.');
+  var me = rows[12], c = card('Workload', 'Compared with your average month.');
   var hero = el('div', 'pace'); c.appendChild(hero);
   var tone = function (p) { return p == null ? 'pz' : p >= 115 ? 'pg' : p >= 90 ? 'pm' : 'pl'; };
   function drawHero() {
