@@ -92,7 +92,7 @@ textarea:focus{outline:2px solid #9EC5E0;border-color:transparent}
 .col .bar.sch{background:transparent;box-shadow:inset 0 0 0 200px #D3B98C;margin-bottom:2px}
 .col .v{font-size:11px;color:#CAD1E6;margin-bottom:2px;font-variant-numeric:tabular-nums}
 .col.sel .v{font-weight:700}.col.sel{background:rgba(79,123,217,.12);border-radius:6px}.pair{display:flex;align-items:flex-end;gap:1px;width:100%;height:100%;justify-content:center}.bw{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0}.col .bar.prv{background:transparent;box-shadow:inset 0 0 0 200px #9AA1AE}.col .v.pv{color:#828A9A;font-size:10px}.bw .v{font-size:10px}.cols.c3{gap:18px;padding:0 6px}.cols.c3 .pair{gap:6px}.cols.c3 .bar{max-width:44px}.cols.c3 .v{font-size:14px;font-weight:700}.cols.c3 .v.pv{font-size:13px;font-weight:600}.xl.c3{gap:18px;padding:0 6px}.xl.c3 span{font-size:13px}
-.pace{margin:4px 0 12px;user-select:none;-webkit-user-select:none}.phd{display:flex;align-items:baseline;gap:10px}.pace .pn{font-size:34px;font-weight:800;line-height:1.1}.pbar{position:relative;height:10px;border-radius:5px;background:#1F2328;margin:10px 0 4px}.pfill{position:absolute;left:0;top:0;bottom:0;border-radius:5px}.pavg{position:absolute;left:50%;top:-4px;bottom:-4px;border-left:2px solid #E6EAF0}.pax{display:flex;justify-content:space-between;font-size:11px;color:#828A9A}.pmo{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.pmc{background:#0D1628;border-radius:8px;padding:8px 10px}.pmv{font-size:17px;font-weight:700}.pcap{margin:0 0 6px}.pgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.ptile{border:0;border-radius:6px;padding:6px 0;font:inherit;font-size:12px;line-height:1.3;text-align:center}.ptile.cur{box-shadow:inset 0 0 0 1.5px #E6EAF0}.ptile.fut{opacity:.6}.ptp{font-weight:700}.ptn{font-size:10.5px;opacity:.8}.pyt{margin-top:8px}.pg{background:rgba(29,158,117,.25);color:#5DCAA5}.pm{background:#1F2328;color:#C9D3E3}.pl{background:rgba(186,117,23,.25);color:#EF9F27}.pz{background:#151A22;color:#828A9A}.pfill.pg{background:#1D9E75}.pfill.pm{background:#878787}.pfill.pl{background:#BA7517}.pdet:not(:empty){margin-top:12px;border-top:1px solid #1F2328;padding-top:10px}.pdh{font-weight:700;margin-bottom:6px}.pdr{display:flex;justify-content:space-between;padding:3px 0;font-size:14px}
+.pace{margin:4px 0 12px;user-select:none;-webkit-user-select:none}.phd{display:flex;align-items:baseline;gap:10px}.pace .pn{font-size:34px;font-weight:800;line-height:1.1}.pbar{position:relative;height:10px;border-radius:5px;background:#1F2328;margin:10px 0 4px}.pfill{position:absolute;left:0;top:0;bottom:0;border-radius:5px}.pavg{position:absolute;left:50%;top:-4px;bottom:-4px;border-left:2px solid #E6EAF0}.pax{display:flex;justify-content:space-between;font-size:11px;color:#828A9A}.pmo{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.pmc{background:#0D1628;border-radius:8px;padding:8px 10px}.pmv{font-size:17px;font-weight:700}.pcap{margin:0 0 6px}.pcgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.ptile{border:0;border-radius:6px;padding:6px 0;font:inherit;font-size:12px;line-height:1.3;text-align:center}.ptile.cur{box-shadow:inset 0 0 0 1.5px #E6EAF0}.ptile.fut{opacity:.6}.ptp{font-weight:700}.ptn{font-size:10.5px;opacity:.8}.pyt{margin-top:8px}.pg{background:rgba(29,158,117,.25);color:#5DCAA5}.pm{background:#1F2328;color:#C9D3E3}.pl{background:#151A22;color:#8A93A3}.pz{background:#151A22;color:#828A9A}.pfill.pg{background:#1D9E75}.pfill.pm{background:#878787}.pfill.pl{background:#5E6675}.pdet:not(:empty){margin-top:12px;border-top:1px solid #1F2328;padding-top:10px}.pdh{font-weight:700;margin-bottom:6px}.pdr{display:flex;justify-content:space-between;padding:3px 0;font-size:14px}
 .xl{display:flex;gap:4px;margin-top:4px}.xl span{flex:1;min-width:0;text-align:center;font-size:10px;color:#828A9A}
 .lg{display:flex;gap:14px;font-size:12px;color:#828A9A;margin-top:8px}.sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
 .hb{display:grid;grid-template-columns:minmax(96px,40%) 1fr 84px;align-items:center;gap:8px;padding:5px 0;font-size:14px}
@@ -702,7 +702,7 @@ button.effc{display:block;width:100%;text-align:left;font-family:inherit;color:i
   </div>
   <div class="notes" id="notesCard">
    <label for="notes">Notes</label>
-   <div class="hint">Tap in the box, then tap the microphone on your keyboard to dictate. Saves to the Notes column of your case log.</div>
+   <div class="hint">Tap the keyboard microphone to dictate. Saves to your case log.</div>
    <textarea id="notes" rows="3" oninput="dirty();growNotes()" placeholder="Dictate or type notes…"></textarea>
    <div class="acts"><button class="b2" onclick="stamp()">+ Time stamp</button><button class="b1" id="saveBtn" onclick="save(false)">Save</button></div>
    <div class="st" id="st"></div>
@@ -715,7 +715,7 @@ button.effc{display:block;width:100%;text-align:left;font-family:inherit;color:i
   </div>
   <div class="out" id="imgCard">
    <label>Images</label>
-   <div class="hint">Fluoro shots or other photos for this case. Take one or pick from your phone; they're saved to this case's folder in your Drive.</div>
+   <div class="hint">Fluoro shots and photos. Saved to this case's Drive folder.</div>
    <div class="upstat" id="upStat"></div>
    <div class="thumbs" id="thumbs"></div>
    <input type="file" id="imgIn" accept="image/*" multiple style="display:none" onchange="addImages(this.files)">
@@ -852,7 +852,7 @@ function boot() {
 }
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(function (r) { r.update(); }).catch(function () {});
 // Picks up a new version on its own: checks when the app opens or comes back to the front, and reloads unless a case is open.
-var BUILD = '1797466543239';
+var BUILD = '1797467229079';
 function checkUpdate() {
   fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (v) {
     v = (v || '').trim(); if (!v || v === BUILD) return;
@@ -3002,14 +3002,14 @@ function renderBilling(b) {   // real money only: what has paid, what hasn't, sp
   var pc = card('Pending pro fees', pfPend.length ? 'Cases with no pro fee payment yet. Amounts are your expected pro fee for that case, an estimate. Tap a case to open its record.' : '');
   caseTable(pc, pfPend.map(function (c) { return Object.assign({}, c, { ins: c.ins + ', ' + daysSince(c.d, t) + ' days' + (c.pb ? ', billed' : (pf.thru && c.d > pf.thru ? ', after the latest report' : ', not in a report')) }); }),
     [['Expected', function (c) { return c.f; }]], done.length ? 'Every case this month has a paid pro fee.' : 'No cases this month.');
-  if (com.length) caseTable(card('Pending SUSA PA', 'Commercial cases with no SUSA payment yet. Amounts are the expected PA for that case type, an estimate.'), paPend, [['Expected', expPA]], 'Every commercial case this month has a SUSA payment.');
+  if (com.length) caseTable(card('Pending SUSA PA', 'Commercial cases with no SUSA payment yet, at the expected PA.'), paPend, [['Expected', expPA]], 'Every commercial case this month has a SUSA payment.');
   var y1 = monthKey(t, -11) + '-01', ar = stats.cases.filter(function (c) { return isDone(c) && c.d >= y1 && !(c.pp > 0) && c.f > 0; });
   var B = [['0 to 30 days', 0, 30], ['31 to 60 days', 31, 60], ['61 to 90 days', 61, 90], ['91 to 180 days', 91, 180], ['Over 180 days', 181, 1e9]];
   hbars(card('Unpaid pro fees by age', 'Last 12 months. Cases with no pro fee payment yet, shown as expected dollars.'),
     B.map(function (g) { var a = ar.filter(function (c) { var n = daysSince(c.d, t); return n >= g[1] && n <= g[2]; }); return { k: g[0], sub: a.length + (a.length === 1 ? ' case' : ' cases'), v: sum(a, function (c) { return c.f; }) }; }).filter(function (r) { return r.v; }),
     'Nothing unpaid in the last 12 months.', money);
   var byP = {}; ar.forEach(function (c) { var k = c.ins || 'Unknown'; var g = byP[k] = byP[k] || { v: 0, n: 0, days: 0 }; g.v += c.f; g.n++; g.days += daysSince(c.d, t); });
-  hbars(card('Unpaid pro fees by insurer', 'Last 12 months, shown as expected dollars, with how long those cases have waited since surgery.'),
+  hbars(card('Unpaid pro fees by insurer', 'Last 12 months, at expected dollars, with average days waiting.'),
     Object.keys(byP).map(function (k) { var g = byP[k]; return { k: k, sub: g.n + (g.n === 1 ? ' case' : ' cases') + ', avg ' + Math.round(g.days / g.n) + ' days', v: g.v }; }).sort(function (x, y) { return y.v - x.v; }),
     'Nothing unpaid in the last 12 months.', money);
   if (pf.imported) b.appendChild(el('div', 'note', 'Last pro fee report imported ' + shortD(pf.imported) + '.' + (pf.unmatched ? ' ' + pf.unmatched + ' report line' + (pf.unmatched === 1 ? '' : 's') + ' did not match a case.' : '')));
@@ -3090,7 +3090,7 @@ function finTable(sel, nv, pv, total) {
   c.appendChild(el('div', 'note', 'Per case = pro fee + PA/IDR + neuromonitoring, averaged over the cases in that row. Neuromonitoring is a flat ' + money(nv) + ' per commercial case. ' +
     'PA/IDR is learned by procedure from SUSA payments matched to your cases' + (pm && pm.reports ? ' (' + pm.reports + ' report' + (pm.reports === 1 ? '' : 's') + ' so far)' : '') + ', so it shifts a little with each new report. Medicare, self-pay and WC/auto get no PA/IDR or neuromonitoring.'));
   if (pm && pm.by) {
-    var lc = card('PA/IDR per case, by procedure', 'What the model expects one commercial case to bring in from SUSA. Groups with few paid cases lean toward your overall average of ' + money(pm.base) + ' until more data comes in.');
+    var lc = card('PA/IDR per case, by procedure', 'Expected SUSA per commercial case. Thin groups lean on your ' + money(pm.base) + ' average.');
     hbars(lc, Object.keys(pm.by).map(function (k) { var n = (pm.n || {})[k] || 0; return { k: k, sub: n + ' paid case' + (n === 1 ? '' : 's') + ' so far', v: pm.by[k] }; }).sort(function (a, b) { return b.v - a.v; }), 'No SUSA data yet.', money);
   }
 }
@@ -3259,7 +3259,7 @@ function renderImp() {
   tile(tiles, String(hw.length), 'Cases with hardware', hw.length ? function () { drillCases('Cases with hardware', hw); } : null);
   tile(tiles, String(read.length), 'Implants read from op notes', read.length ? function () { drillCases('Implants read from op notes', read); } : null);
   tile(tiles, String(wait.length), 'Waiting on an op note', wait.length ? function () { drillCases('Waiting on an op note', wait); } : null);
-  hbars(card('Cases by vendor', 'Your op note’s vendor when one is filed, otherwise the scheduling order; a vendor you change in the app wins.'), withLists(tally(hw.filter(function (c) { return c.v; }), function (c) { return c.v.split(/\s*,\s*/); }), hw.filter(function (c) { return c.v; }), function (c) { return c.v.split(/\s*,\s*/); }), 'No hardware cases in this period yet.');
+  hbars(card('Cases by vendor', 'From the op note, else the order. Yours wins if you change it.'), withLists(tally(hw.filter(function (c) { return c.v; }), function (c) { return c.v.split(/\s*,\s*/); }), hw.filter(function (c) { return c.v; }), function (c) { return c.v.split(/\s*,\s*/); }), 'No hardware cases in this period yet.');
   hbars(card('Vendors in op notes', 'Cases that used each vendor, read from the op note.'),
     withLists(tally(read, function (c) { var o = {}; c.im.forEach(function (m) { if (m.v) o[m.v] = 1; }); return Object.keys(o); }), read, function (c) { var o = {}; c.im.forEach(function (m) { if (m.v) o[m.v] = 1; }); return Object.keys(o); }), 'No op notes read in this period yet.');
   hbars(card('What was used', 'Number of cases using each implant.'),
@@ -3278,7 +3278,7 @@ function renderImp() {
 }
 var APPR_FROM = '2026-12-01';
 function apprCard(sel) {   // ALIF vs lateral, from December 1, 2026 on (earlier cases can't be told apart)
-  var c = card('ALIF vs lateral', 'From December 1, 2026. Your op note sets which one it was. Room time runs from patient into the OR to into PACU.');
+  var c = card('ALIF vs lateral', 'Since Dec 1, 2026. Room time is OR in to PACU in.');
   var G = [['ALIF', /^(ALIF|360 lumbar fusion)$/], ['Lateral', /lateral|LLIF|XLIF/i]];
   var rows = G.map(function (g) {
     var cs = sel.filter(function (x) { return x.d >= APPR_FROM && g[1].test(x.t); });
@@ -3316,7 +3316,7 @@ function paceCard(all, t, center, ytdLine) {
   var keys = []; for (var i = -12; i <= 2; i++) keys.push(monthKey(center + '-01', i));
   var cnt = {}; live.forEach(function (c) { var k = c.d.slice(0, 7); cnt[k] = (cnt[k] || 0) + 1; });
   var tm = t.slice(0, 7), rows = keys.map(function (mk) { var b = base(mk); return { mk: mk, n: cnt[mk] || 0, v: rev[mk] || 0, b: b, pct: b ? Math.round(100 * (rev[mk] || 0) / b.avg) : null, open: mk >= tm }; });
-  var me = rows[12], c = card('Busyness', 'Expected revenue booked (the same total as the Finance tab) against your average month over the 12 months before it.' + (me.open ? ' This month and later are still filling.' : ''));
+  var me = rows[12], c = card('Busyness', 'Expected revenue vs your average month.');
   var hero = el('div', 'pace'); c.appendChild(hero);
   var tone = function (p) { return p == null ? 'pz' : p >= 115 ? 'pg' : p >= 90 ? 'pm' : 'pl'; };
   function drawHero() {
@@ -3337,8 +3337,8 @@ function paceCard(all, t, center, ytdLine) {
     hero.onclick = function () { var n = Date.now(); taps = taps.filter(function (x) { return n - x < 700; }); taps.push(n);
       if (taps.length >= 3) { taps = []; paceMoney = !paceMoney; drawHero(); if (paceSel) detail(paceSel); } };
   }
-  c.appendChild(el('div', 'note pcap', own ? 'Last 12 months and the next 2. Tap a month.' : 'Last 12 months and the next 2.'));
-  var grid = el('div', 'pgrid'), det = el('div', 'pdet'); c.appendChild(grid); c.appendChild(det);
+  c.appendChild(el('div', 'note pcap', own ? 'Tap a month.' : ''));
+  var grid = el('div', 'pcgrid'), det = el('div', 'pdet'); c.appendChild(grid); c.appendChild(det);
   rows.forEach(function (r) {
     var b = el('button', 'ptile ' + tone(r.pct) + (r.mk === center ? ' cur' : '') + (r.mk > tm ? ' fut' : ''));
     b.appendChild(el('div', null, MON[+r.mk.slice(5) - 1] + (r.mk.slice(5) === '01' || r === rows[0] ? " '" + r.mk.slice(2, 4) : '')));
