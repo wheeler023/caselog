@@ -852,7 +852,7 @@ function boot() {
 }
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(function (r) { r.update(); }).catch(function () {});
 // Picks up a new version on its own: checks when the app opens or comes back to the front, and reloads unless a case is open.
-var BUILD = '1797467624991';
+var BUILD = '1797470457178';
 function checkUpdate() {
   fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (v) {
     v = (v || '').trim(); if (!v || v === BUILD) return;
@@ -3045,7 +3045,7 @@ function renderFin() {
   var R = finRange(), td = finToday();
   inPerFin = function (d) { return d >= R.f && d <= R.t; };
   var done = stats.cases.filter(function (c) { return counted(c) && inPerFin(c.d); });
-  var ahead = stats.cases.filter(function (c) { return c.s === 'Scheduled' && c.d >= td && inPerFin(c.d); });   // still on the schedule: the projection
+  var ahead = stats.cases.filter(function (c) { return c.s === 'Scheduled' && !c.off && c.d >= td && inPerFin(c.d); });   // off = not on Dr. Edwards' list   // still on the schedule: the projection
   var sel = done.concat(ahead);
   var pay = (stats.pay || []).filter(function (p) { return inPerFin(p.d); });
   var fee = sel.reduce(function (s, c) { return s + feeE(c); }, 0), feeN = sel.filter(function (c) { return c.f > 0; }).length;
@@ -3310,7 +3310,7 @@ function apprCard(sel) {   // ALIF vs lateral, from December 1, 2026 on (earlier
 var paceMoney = false, paceSel = null;
 function paceCard(all, t, center, ytdLine) {
   var nv = (stats.neuro && stats.neuro.value) || 0, pv0 = (stats.neuro && stats.neuro.pa) || 0;
-  var own = !INIT.role || INIT.role === 'owner', rev = {}, first = '9999', live = all.filter(function (c) { return counted(c) || (c.s === 'Scheduled' && c.d >= t); });   // the Finance tab's cases
+  var own = !INIT.role || INIT.role === 'owner', rev = {}, first = '9999', live = all.filter(function (c) { return counted(c) || (c.s === 'Scheduled' && !c.off && c.d >= t); });   // the Finance tab's cases
   var ev = function (c) { return feeE(c) + (c.cm ? (c.pv != null ? c.pv : pv0) + nv : 0); };   // the Finance tab's expected total, per case
   if (own) live.forEach(function (c) { var k = c.d.slice(0, 7); rev[k] = (rev[k] || 0) + ev(c); });
   else rev = stats.mrev || {};
