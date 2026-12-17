@@ -397,7 +397,7 @@ textarea{background:#0F1828;border-color:#22314C}
 .incase .newc,.offhome .newc{display:none}
 .hd .day,.mhd .day{font-size:24px}
 .fact.top{padding:9px 12px;display:flex;gap:8px;align-items:baseline}
-.fact.top .fh{margin:0;flex:none}.fact.top .ft{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0}.fact.top .fs{display:none}.pnav button{border:1px solid #2D3D5A;background:#17253F;border-radius:10px;color:#DCE4F2}.chip{border-color:#2D3D5A}
+.fact.top .fh{margin:0;flex:none}.fact.top .ft{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0}.fact.open{flex-wrap:wrap}.fact.open .ft{white-space:normal;flex-basis:100%;margin-top:4px}.fact.top .fs{display:none}.pnav button{border:1px solid #2D3D5A;background:#17253F;border-radius:10px;color:#DCE4F2}.chip{border-color:#2D3D5A}
 /* ---- Polish pass 2: shrinking header, tab pill, calendar key, press feedback ---- */
 .hd .who{max-height:64px;overflow:hidden;transition:max-height .22s ease,opacity .18s ease,margin .22s ease}
 .hd .day,.hd .mhd .day{transition:font-size .22s ease,margin .22s ease}
@@ -852,7 +852,7 @@ function boot() {
 }
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(function (r) { r.update(); }).catch(function () {});
 // Picks up a new version on its own: checks when the app opens or comes back to the front, and reloads unless a case is open.
-var BUILD = '1797467229079';
+var BUILD = '1797467342584';
 function checkUpdate() {
   fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (v) {
     v = (v || '').trim(); if (!v || v === BUILD) return;
@@ -1227,10 +1227,14 @@ function factLink(f) {   // the exact page if the list has one; a PubMed search 
 function factEl(isoDay) {   // a spine fact under the quote on days with no cases
   if (!FACTS.length) return null;
   var h = 11; for (var i = 0; i < isoDay.length; i++) h = (h * 37 + isoDay.charCodeAt(i)) % 1000033;
-  var f = FACTS[h % FACTS.length], box = el('a', 'fact');
+  var f = FACTS[h % FACTS.length], box = el('a', 'fact'), ft = el('div', 'ft', f[0]);
   box.href = factLink(f); box.target = '_blank'; box.rel = 'noopener';
-  box.appendChild(el('div', 'fh', 'Spine fact')); box.appendChild(el('div', 'ft', f[0]));
+  box.appendChild(el('div', 'fh', 'Spine fact')); box.appendChild(ft);
   if (f[1]) box.appendChild(el('div', 'fs', f[1]));
+  box.onclick = function (e) {   // cut off: the first tap opens it up; the next tap goes to the source
+    if (box.classList.contains('open') || ft.scrollWidth <= ft.clientWidth + 1) return;
+    e.preventDefault(); box.classList.add('open');
+  };
   return box;
 }
 function quoteEl(isoDay, hasCases) { var q = quoteFor(isoDay, hasCases); return q ? el('div', 'quote', q) : null; }
