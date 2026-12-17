@@ -852,7 +852,7 @@ function boot() {
 }
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(function (r) { r.update(); }).catch(function () {});
 // Picks up a new version on its own: checks when the app opens or comes back to the front, and reloads unless a case is open.
-var BUILD = '1797470457178';
+var BUILD = '1797470922073';
 function checkUpdate() {
   fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (v) {
     v = (v || '').trim(); if (!v || v === BUILD) return;
@@ -3397,7 +3397,8 @@ function renderStats() {
   if (sel.some(function (x) { return x.d >= APPR_FROM; })) apprCard(sel);   // ALIF vs lateral: only once December 2026 cases exist
   var msl = milestones().filter(function (m) { return inPer({ d: m.d }); }).slice(-10).reverse();
   if (msl.length) { var mcd = card('Milestones'); msl.forEach(function (m) { var r = el('div', 'mr'); msWatch(r, m); r.appendChild(msIco()); r.appendChild(el('span', null, m.t + ', ' + MON[+m.d.slice(5, 7) - 1] + ' ' + (+m.d.slice(8)) + (m.d.slice(0, 4) !== stats.today.slice(0, 4) ? ', ' + m.d.slice(0, 4) : ''))); mcd.appendChild(r); }); }
-  drillBars('By vendor', 'Cases with hardware, since Nov 9, 2026.', sel.filter(function (c) { return c.v; }), function (c) { return c.v.split(', '); }, 'No hardware cases since Nov 9, 2026 in this period.');
+  drillBars('By vendor', 'Cases with hardware, since Nov 9, 2026.', sel.filter(function (c) { return c.v; }), function (c) {   // Globus and NuVasive are one company: one bar, counted once per case
+    return c.v.split(', ').map(function (x) { return /^(Globus|NuVasive)$/i.test(x) ? 'Globus/NuVasive' : x; }).filter(function (x, i, a) { return a.indexOf(x) === i; }); }, 'No hardware cases since Nov 9, 2026 in this period.');
   var LV = ['1 level', '2 levels', '3 levels', '4+ levels', 'Not stated'];
   drillBars('Levels per case', '', sel, function (c) { return c.n ? (c.n >= 4 ? LV[3] : LV[c.n - 1]) : LV[4]; }, null, null, function (a, b) { return LV.indexOf(a.k) - LV.indexOf(b.k); });
   drillBars('By payer', 'Top 5 by share of cases in this period.', sel, function (c) { return c.ins; }, null, function (v) { return v + ' (' + Math.round(100 * v / Math.max(1, sel.length)) + '%)'; }, null, 5);
