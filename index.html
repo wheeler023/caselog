@@ -852,7 +852,7 @@ function boot() {
 }
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(function (r) { r.update(); }).catch(function () {});
 // Picks up a new version on its own: checks when the app opens or comes back to the front, and reloads unless a case is open.
-var BUILD = '1797559155426';
+var BUILD = '1797559469185';
 function checkUpdate() {
   fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (v) {
     v = (v || '').trim(); if (!v || v === BUILD) return;
@@ -1753,7 +1753,7 @@ function blockEl(k) {
 }
 /** Anesthesia units for one case, fitted to Dr. Edwards' estimates (Dec 2026): a per-type constant plus one unit per 15 minutes.
     Uses the real room time once the case is done, else his expected length, else the booked length. */
-var UNIT_K = [[/ALIF|^360 lumbar fusion$/, 8], [/ACDF|cervical|lateral|LLIF|TLIF|fusion|osteotomy|revision/i, 13], [/./, 8]];
+var UNIT_K = [[/ALIF/, 8], [/ACDF|cervical|lateral|LLIF|TLIF|fusion|osteotomy|revision/i, 13], [/./, 8]];
 function caseUnits(c) {
   var E = c.eap || {}, m = E.am || E.len || 0, done = !!E.am;
   if (!m) { var t = String(c.duration || ''), h = t.match(/(d+)s*h/), mm = t.match(/(d+)s*m/); m = (h ? +h[1] * 60 : 0) + (mm ? +mm[1] : 0); }
@@ -2311,7 +2311,7 @@ function render() {
   tryPendingOpen();
 }
 var VEND = ['Globus/NuVasive', 'Medtronic', 'Stryker', 'NEXXT', 'ProDisc', 'Orthofix', 'ATEC', 'SI-BONE', 'Spinal Elements', 'Zimvie'];
-var APPR = [['ALIF', 'ALIF'], ['360 lumbar fusion', 'ALIF + posterior'], ['Lateral (LLIF/XLIF)', 'Lateral'], ['360 lumbar fusion (lateral)', 'Lateral + posterior']];
+var APPR = [['ALIF', 'ALIF'], ['ALIF 360', 'ALIF 360'], ['Lateral (LLIF/XLIF)', 'Lateral'], ['Lateral 360', 'Lateral 360']];
 function typeRow(box) {   // ALIF and lateral cases: tap to switch; every change asks first
   var c = cur, isA = APPR.some(function (a) { return a[0] === (c && c.caseType); });
   if (!c || !isA || c.eapOnly || (INIT.role && INIT.role !== 'owner')) { if (c && String(c.procedure || '').toLowerCase().indexOf(String(c.caseType || '').toLowerCase()) < 0) addRow(box, 'Case type', c.caseType); return; }
@@ -2875,8 +2875,7 @@ function surgLine(c) {   // "2-Level 360, ALIF" / "1-Level ACDF" / the booked pr
     return p.length > 70 ? p.slice(0, 68) + '…' : p;
   }
   var known = c.d >= APPR_FROM;
-  if (t === '360 lumbar fusion') t = known ? '360, ALIF' : '360';
-  else if (t === '360 lumbar fusion (lateral)') t = known ? '360, Lateral' : '360';
+  if (t === 'ALIF 360' || t === 'Lateral 360') t = known ? t : '360';
   else if (t === 'Lateral (LLIF/XLIF)') t = 'Lateral';
   var lv = c.n > 0 && /ACDF|fusion|ALIF|Lateral|TLIF|replacement|decompression|360/i.test(c.t) ? c.n + '-Level ' : '';
   return lv + tCase(t);
@@ -3285,7 +3284,7 @@ function renderImp() {
 var APPR_FROM = '2026-12-01';
 function apprCard(sel) {   // ALIF vs lateral, from December 1, 2026 on (earlier cases can't be told apart)
   var c = card('ALIF vs lateral', 'Since Dec 1, 2026. Room time is OR in to PACU in.');
-  var G = [['ALIF', /^(ALIF|360 lumbar fusion)$/], ['Lateral', /lateral|LLIF|XLIF/i]];
+  var G = [['ALIF', /^(ALIF|ALIF 360)$/], ['Lateral', /lateral|LLIF|XLIF/i]];
   var rows = G.map(function (g) {
     var cs = sel.filter(function (x) { return x.d >= APPR_FROM && g[1].test(x.t); });
     var lv = cs.reduce(function (s, x) { return s + x.n; }, 0), mins = [], perLv = [], fee = 0, hrs = 0;
