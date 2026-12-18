@@ -852,7 +852,7 @@ function boot() {
 }
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(function (r) { r.update(); }).catch(function () {});
 // Picks up a new version on its own: checks when the app opens or comes back to the front, and reloads unless a case is open.
-var BUILD = '1797526443927';
+var BUILD = '1797559155426';
 function checkUpdate() {
   fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (v) {
     v = (v || '').trim(); if (!v || v === BUILD) return;
@@ -1855,7 +1855,9 @@ function effCard(sel) {
   }
   opt('Case efficiency', cr.length ? cr.length + ' cases · actual median ' + dur(median(acts)) + (bks.length ? ' · ' + Math.round(100 * within / bks.length) + '% within 15 min of booked' : '') : 'Booked vs actual, case by case and by procedure', function () { caseEffDetail(sel, cr); });
   var best = bestTeams(to)[0];
+  c.effOpt = opt;
   opt('Team efficiency', to.length ? 'Turnover median ' + dur(median(to.map(function (t) { return t.t; }))) + (best && best.ok ? ' · fastest team ' + best.k : '') : 'Turnovers by scrub, circulator and team', function () { teamEffDetail(sel, to); });
+  return c;
 }
 var SPEC = [['fast', 'Way faster'], ['good', 'Faster'], ['even', 'On time'], ['over', 'A little over'], ['way', 'Way over']];
 function specBand(ou, bk) {   // how far from booked, as a share of the booked time
@@ -3418,16 +3420,24 @@ function renderStats() {
   }
   eye.onclick = function () { dfFull = !dfFull; dfc.classList.toggle('full', dfFull); dfRows(); };
   dfRows();
-  effCard(sel);
-  if (!INIT.role || INIT.role === 'owner') roomCards();
+  var ec = effCard(sel);
+  if (!INIT.role || INIT.role === 'owner') roomCards(ec);
 }
 /** From Dr. Edwards' file: two-room days against one-room days, and how each circulator and scrub tech runs the room. You only. */
 var ROOMST = null;
-function roomCards() {
-  var c1 = card('Two rooms vs one', ''), c2 = card('Room team', '');
+function roomCards(ec) {
+  function mk(B, title) { var c = el('div', 'card2'); c.appendChild(el('h3', null, title)); c.appendChild(el('div', 'note', '')); B.appendChild(c); return c; }
   function fill(r) {
+    if (!ec || !ec.effOpt) return;
+    var t0 = r && r.two, s0 = r && r.rt;
+    if (t0 && t0.oneRoom) ec.effOpt('Two rooms vs one', t0.twoRooms.casesPerDay + ' vs ' + t0.oneRoom.casesPerDay + ' cases a day · turnover ' + t0.twoRooms.pacuInToNextInOrMedianMin + ' vs ' + t0.oneRoom.pacuInToNextInOrMedianMin + ' min', function () { draw(r, 'two'); });
+    if (s0 && s0.baseline) ec.effOpt('Room team', 'From Dr. Edwards · last ' + s0.days + ' days · team turnover ' + s0.baseline.turnoverMedianMin + ' min', function () { draw(r, 'rt'); });
+  }
+  function draw(r, which) {
+    var B = openDrill(which === 'two' ? 'Two rooms vs one' : 'Room team', 'From Dr. Edwards');
+    var c1 = which === 'two' ? mk(B, 'Two rooms vs one') : null, c2 = which === 'rt' ? mk(B, 'Room team') : null;
     var t = r && r.two, st = r && r.rt;
-    if (!t || !t.oneRoom) c1.remove(); else {
+    if (!c1 || !t || !t.oneRoom) { if (c1) c1.remove(); } else {
       var tb = el('div', 'rtb'), row = function (a, b, cc, h) { var x = el('div', 'rtr rt3' + (h ? ' rth' : '')); [a, b, cc].forEach(function (v) { x.appendChild(el('span', null, String(v))); }); tb.appendChild(x); };
       row('', 'One room', 'Two rooms', 1);
       row('Days', t.oneRoom.days, t.twoRooms.days);
@@ -3436,7 +3446,7 @@ function roomCards() {
       c1.querySelector('.note').textContent = 'About ' + t.minutesSavedPerCaseChange + ' min saved per case change.' + (t.twoRooms.days < 5 ? ' Only ' + t.twoRooms.days + ' two-room day' + (t.twoRooms.days === 1 ? '' : 's') + ' so far.' : '');
       c1.appendChild(tb);
     }
-    if (!st || !st.baseline) { c2.remove(); return; }
+    if (!c2 || !st || !st.baseline) { if (c2) c2.remove(); return; }
     c2.querySelector('.note').textContent = 'Last ' + st.days + ' days. Team turnover ' + st.baseline.turnoverMedianMin + ' min; cases run ' + Math.round(100 * st.baseline.actualVsBooked) + '% of booked.';
     function list(title, arr) {
       if (!arr || !arr.length) return;
@@ -3461,7 +3471,7 @@ function roomCards() {
     if ([].concat(st.circulators || [], st.scrubTechs || []).some(function (p) { return p.fewDays; })) c2.appendChild(el('div', 'note', '* Only a few days so far.'));
   }
   if (ROOMST) return fill(ROOMST);
-  google.script.run.withSuccessHandler(function (r) { ROOMST = r; fill(r); }).withFailureHandler(function () { c1.remove(); c2.remove(); }).wdRoomStats();
+  google.script.run.withSuccessHandler(function (r) { ROOMST = r; fill(r); }).wdRoomStats();
 }
 go(day);
 </script><script>boot();</script></body></html>
