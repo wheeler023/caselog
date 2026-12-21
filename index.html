@@ -101,7 +101,12 @@ textarea:focus{outline:2px solid #9EC5E0;border-color:transparent}
 .fban .fbar b.p{background:linear-gradient(90deg,#5B9BE6 var(--f,50%),#1E2A3F var(--f,50%))}.fban .fbar b.t{background:repeating-linear-gradient(90deg,#E0B15A 0 4px,#1E2A3F 4px 8px)}
 .fban .ff{display:flex;justify-content:space-between;font-size:13px;color:#8A93A3}.fban .ff b{color:#E6EAF0}
 .card.v2 .pill.p-in{background:#14304F;color:#8EC3FF}.card.v2 .pill.p-fdone{background:#173726;color:#7DD8A4}.card.v2 .pill.p-fsch{display:inline-block!important;background:#1A2130;color:#AEB7C6}
-.famchk{display:flex;gap:8px;align-items:flex-start;margin-top:8px}.pcgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.ptile{border:0;border-radius:6px;padding:6px 0;font:inherit;font-size:12px;line-height:1.3;text-align:center}.ptile.cur{box-shadow:inset 0 0 0 1.5px #E6EAF0}.ptile.fut{opacity:.6}.ptp{font-weight:700}.ptn{font-size:10.5px;opacity:.8}.pyt{margin-top:8px}.pg{background:rgba(29,158,117,.25);color:#5DCAA5}.pm{background:#1F2328;color:#C9D3E3}.pl{background:#151A22;color:#8A93A3}.pz{background:#151A22;color:#828A9A}.pfill.pg{background:#1D9E75}.pfill.pm{background:#878787}.pfill.pl{background:#5E6675}.pdet:not(:empty){margin-top:12px;border-top:1px solid #1F2328;padding-top:10px}.pdh{font-weight:700;margin-bottom:6px}.pdr{display:flex;justify-content:space-between;padding:3px 0;font-size:14px}
+.famchk{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-size:13.5px;line-height:1.45;color:#8A93A3;cursor:pointer}.famchk b{color:#E6EAF0;font-weight:600}.famchk input{width:18px;height:18px;margin:1px 0 0;flex:none;accent-color:#5B9BE6}
+#vSet .sp{padding-top:14px;padding-bottom:0}#vSet .sp:empty{display:none}#vSet .card2{padding:16px;margin:0 0 14px;text-align:left}
+#vSet .sth{font-family:var(--serif);font-weight:700;font-size:19px;color:#E6EAF0;margin:0 0 4px}#vSet .note{color:#8A93A3;font-size:13.5px;line-height:1.45;margin:0}
+#vSet .stlist{margin-top:10px}#vSet .strow{padding:10px 0;border-top:1px solid #22314C;margin:0;align-items:center}#vSet .stm{flex:1;font-size:15px;color:#E6EAF0}#vSet .stm small{display:block;font-size:12.5px;color:#8A93A3;margin-top:1px}
+#vSet .stform{margin-top:12px}#vSet .stsend{margin-top:14px!important;padding-top:12px;border-top:1px solid #22314C}#vSet .stin{font:15px var(--sans,inherit)!important;padding:10px 12px!important;border-radius:10px!important;border-color:#2D3D5A!important}
+#vSet .card2 .garow button{border:1px solid #2D3D5A;background:#17253F;color:#DCE4F2;font-weight:600;padding:9px 14px}.pcgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.ptile{border:0;border-radius:6px;padding:6px 0;font:inherit;font-size:12px;line-height:1.3;text-align:center}.ptile.cur{box-shadow:inset 0 0 0 1.5px #E6EAF0}.ptile.fut{opacity:.6}.ptp{font-weight:700}.ptn{font-size:10.5px;opacity:.8}.pyt{margin-top:8px}.pg{background:rgba(29,158,117,.25);color:#5DCAA5}.pm{background:#1F2328;color:#C9D3E3}.pl{background:#151A22;color:#8A93A3}.pz{background:#151A22;color:#828A9A}.pfill.pg{background:#1D9E75}.pfill.pm{background:#878787}.pfill.pl{background:#5E6675}.pdet:not(:empty){margin-top:12px;border-top:1px solid #1F2328;padding-top:10px}.pdh{font-weight:700;margin-bottom:6px}.pdr{display:flex;justify-content:space-between;padding:3px 0;font-size:14px}
 .xl{display:flex;gap:4px;margin-top:4px}.xl span{flex:1;min-width:0;text-align:center;font-size:10px;color:#828A9A}
 .lg{display:flex;gap:14px;font-size:12px;color:#828A9A;margin-top:8px}.sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
 .hb{display:grid;grid-template-columns:minmax(96px,40%) 1fr 84px;align-items:center;gap:8px;padding:5px 0;font-size:14px}
@@ -861,7 +866,7 @@ function boot() {
 }
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(function (r) { r.update(); }).catch(function () {});
 // Picks up a new version on its own: checks when the app opens or comes back to the front, and reloads unless a case is open.
-var BUILD = '1797812638932';
+var BUILD = '1797812931099';
 function checkUpdate() {
   fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (v) {
     v = (v || '').trim(); if (!v || v === BUILD) return;
@@ -1071,7 +1076,7 @@ if (TEAM) { $('askBtn').style.display = 'none'; $('tFin').style.display = 'none'
 function drawPush() {   // your phone app only: the 7 pm rating reminder
   var box = $('pushBox'); if (!box) return; box.innerHTML = '';
   if (TEAM || !window.__PHONE || !('PushManager' in window) || !navigator.serviceWorker) return;
-  var card = el('div', 'card2'); card.appendChild(el('div', 'vt', '7 pm reminder'));
+  var card = el('div', 'card2'); card.appendChild(el('div', 'sth', '7 pm reminder'));
   card.appendChild(el('div', 'note', 'On days you operate, this phone gets a notification at 7 pm if any of that day’s cases still need a rating.'));
   var row = el('div', 'garow'); card.appendChild(row); box.appendChild(card);
   function btn(t, f) { var b = el('button', null, t); b.onclick = function () { b.disabled = true; f(b); }; row.appendChild(b); return b; }
@@ -1119,16 +1124,16 @@ function drawTeam() {   // Settings: the reminder and who else has the app
   drawPush();
   if (TEAM) return;
   var box = $('teamBox'); box.innerHTML = '';
-  var card = el('div', 'card2'); card.appendChild(el('div', 'vt', 'Team access'));
+  var card = el('div', 'card2'); card.appendChild(el('div', 'sth', 'Team access'));
   card.appendChild(el('div', 'note', 'Team members get the app without any finances. They can rate cases and add notes, photos and complications.'));
-  var list = el('div'), form = el('div', 'garow'), inp = el('input'); inp.placeholder = 'Name, e.g. Macie'; var add = el('button', null, 'Create link');
+  var list = el('div', 'stlist'), form = el('div', 'garow stform'), inp = el('input'); inp.className = 'stin'; inp.placeholder = 'Name, e.g. Macie'; var add = el('button', null, 'Create link');
   form.appendChild(inp); form.appendChild(add); card.appendChild(list); card.appendChild(form);
-  var fl = el('label', 'note famchk'), fc = document.createElement('input'); fc.type = 'checkbox'; fl.appendChild(fc); fl.appendChild(document.createTextNode(' Family: your calendar and case times. No patient names, photos, metrics or money.')); card.appendChild(fl);
+  var fl = el('label', 'famchk'), fc = document.createElement('input'); fc.type = 'checkbox'; fl.appendChild(fc); var ft = el('span'); ft.appendChild(el('b', null, 'Family')); ft.appendChild(document.createTextNode(' Calendar, case times and the live day banner. No patient names, photos, metrics or money.')); fl.appendChild(ft); card.appendChild(fl);
   var out = el('div'); card.appendChild(out);
   function show(rows) {
     list.innerHTML = '';
     (rows || []).forEach(function (r) {
-      var row = el('div', 'garow'); row.appendChild(el('div', 'tm', r.name + (r.family ? ' (family)' : '') + ' · since ' + r.made));
+      var row = el('div', 'garow strow'), nm = el('div', 'stm', r.name); nm.appendChild(el('small', null, (r.family ? 'Family' : 'Team') + ' · since ' + r.made)); row.appendChild(nm);
       var rm = el('button', null, 'Remove'); rm.onclick = function () { if (rm.textContent !== 'Tap again to remove') { rm.textContent = 'Tap again to remove'; return; }
         google.script.run.withSuccessHandler(show).withFailureHandler(function (e) { toast(e.message); }).wdTeamRemove(r.id); };
       row.appendChild(rm); list.appendChild(row);
@@ -1138,7 +1143,7 @@ function drawTeam() {   // Settings: the reminder and who else has the app
     add.disabled = true;
     google.script.run.withSuccessHandler(function (link) {
       add.disabled = false; var who = inp.value.trim(); inp.value = ''; out.innerHTML = '';
-      out.appendChild(el('div', 'note', 'Send this link only to ' + who + '. They open it in Chrome on their phone, then tap ⋮ and Install app. Anyone who opens the link gets access, so if it goes to the wrong person or a phone is lost, tap Remove and make a new one.'));
+      out.appendChild(el('div', 'note stsend', 'Send this link only to ' + who + '. iPhone: open it in Safari, tap Share, then Add to Home Screen. Android: open it in Chrome, tap ⋮, then Install app. Anyone with the link gets in, so if it goes to the wrong person or a phone is lost, tap Remove.')); fc.checked = false;
       var r = el('div', 'garow'), l = el('input'); l.value = link; l.readOnly = true; r.appendChild(l);
       var sh = el('button', null, navigator.share ? 'Send' : 'Copy');
       sh.onclick = function () { if (navigator.share) navigator.share({ title: 'Wheelhouse', text: 'Your Wheelhouse app link', url: link }).catch(function () {}); else { l.select(); document.execCommand('copy'); sh.textContent = 'Copied'; } };
