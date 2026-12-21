@@ -861,7 +861,7 @@ function boot() {
 }
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(function (r) { r.update(); }).catch(function () {});
 // Picks up a new version on its own: checks when the app opens or comes back to the front, and reloads unless a case is open.
-var BUILD = '1797812097241';
+var BUILD = '1797812638932';
 function checkUpdate() {
   fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (v) {
     v = (v || '').trim(); if (!v || v === BUILD) return;
@@ -1098,7 +1098,8 @@ function drawPush() {   // your phone app only: the 7 pm rating reminder
 function openSettings() { $('vSet').style.display = ''; document.body.style.overflow = 'hidden'; drawTeam(); }
 function closeSettings() { $('vSet').style.display = 'none'; document.body.style.overflow = ''; }
 function pushAuto() {   // the 7 pm reminder is on by default on your phone, unless you turned it off
-  if (TEAM || !window.__PHONE || !('PushManager' in window) || !navigator.serviceWorker || !window.Notification) return;
+  if (FAM) try { caches.open('caselog-push').then(function (c) { return c.put('./__push', new Response(JSON.stringify({ api: window.API, k: window.apiKey ? apiKey() : '', role: 'family' }))); }); } catch (e) {}
+  if ((TEAM && !FAM) || !window.__PHONE || !('PushManager' in window) || !navigator.serviceWorker || !window.Notification) return;
   var off = false; try { off = localStorage.getItem('pushOff') === '1'; } catch (e) {}
   if (off || Notification.permission === 'denied') return;
   google.script.run.withSuccessHandler(function (info) {
