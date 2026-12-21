@@ -866,7 +866,7 @@ function boot() {
 }
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(function (r) { r.update(); }).catch(function () {});
 // Picks up a new version on its own: checks when the app opens or comes back to the front, and reloads unless a case is open.
-var BUILD = '1797812979254';
+var BUILD = '1797868180811';
 function checkUpdate() {
   fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (v) {
     v = (v || '').trim(); if (!v || v === BUILD) return;
@@ -1235,7 +1235,15 @@ function famBanner() {
   if (kind !== 'done') { var ff = el('div', 'ff'); ff.appendChild(el('span', null, left)); var r = el('span', null, fin ? 'Expected done ' : ''); if (fin) { var bb = document.createElement('b'); bb.textContent = '~' + fin; r.appendChild(bb); } ff.appendChild(r); box.appendChild(ff); }
   return box;
 }
-if (FAM) setInterval(function () { if (document.visibilityState === 'visible' && day === INIT.today && !$('sheet').classList.contains('open')) go(day); }, 120000);
+/** Today stays live: every minute while the app is on screen, and the moment it comes back to the front, pull today's room times again (light call, no sync). */
+var liveBusy = false;
+function liveTick() {
+  if (liveBusy || document.visibilityState !== 'visible' || day !== INIT.today || smode) return;
+  liveBusy = true;
+  google.script.run.withSuccessHandler(function (r) { liveBusy = false; show(r); }).withFailureHandler(function () { liveBusy = false; }).wdDay(day);
+}
+setInterval(liveTick, 60000);
+document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') setTimeout(liveTick, 400); });
 function isOffCase(c) { return /Cancelled|Postponed|Removed/.test(c.status || '') || !!c.eapMissing || !!(c.eap && /cancel|postpon|remov/i.test(c.eap.s || '')); }   // ours, Dr. Edwards', or a case his list doesn't have (his list wins)
 var showOff = false;
 function dayCount() { var n = (cases || []).filter(function (c) { return !isOffCase(c); }).length; $('dayCnt').textContent = n ? n + ' case' + (n === 1 ? '' : 's') : ''; }
